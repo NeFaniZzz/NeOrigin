@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="xposed_scope">
+        <item>com.nefanizzz.neorigin</item>
+        <item>android</item>
+        <item>com.android.systemui</item>
+        <item>com.vivo.systemuiplugin</item>
+        <item>com.vivo.upslide</item>
+        <item>com.google.android.googlequicksearchbox</item>
+        <item>com.vivo.musicwidgetmix</item>
+        <item>com.android.settings</item>
+        <item>com.android.contacts</item>
+        <item>com.vivo.dialer</item>
+        <item>com.android.incallui</item>
+        <item>com.vivo.aod</item>
+        <item>com.vivo.card</item>
+        <item>com.bbk.launcher2</item>
+    </string-array>
+</resources>

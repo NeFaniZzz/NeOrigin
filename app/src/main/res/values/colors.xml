@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light Mode Palette (Clean Minimalist White) -->
+    <color name="bg_main">#F1F5F9</color>
+    <color name="bg_drawer">#FFFFFF</color>
+    <color name="bg_nav_bar">#FFFFFF</color>
+    <color name="bg_surface">#FFFFFF</color>
+    <color name="bg_surface_card">#FFFFFF</color>
+    <color name="bg_surface_inset">#F8FAFC</color>
+    <color name="card_stroke">#E2E8F0</color>
+    <color name="divider_color">#E2E8F0</color>
+
+    <!-- Aliases for safety -->
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_bg_secondary">#F8FAFC</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="surface_card_secondary">#F8FAFC</color>
+    <color name="card_border">#E2E8F0</color>
+    <color name="divider">#E2E8F0</color>
+
+    <!-- Primary Accent: Mint Emerald -->
+    <color name="accent_mint">#059669</color>
+    <color name="accent_mint_dim">#1A059669</color>
+    <color name="accent_mint_light">#34D399</color>
+    <color name="accent_mint_dark">#064E3B</color>
+    <color name="accent_mint_ripple">#20059669</color>
+    <color name="accent_mint_stroke">#4D059669</color>
+
+    <!-- Secondary Accents -->
+    <color name="accent_blue">#2563EB</color>
+    <color name="accent_blue_dim">#1A2563EB</color>
+    <color name="accent_green">#059669</color>
+    <color name="accent_green_dim">#1A059669</color>
+    <color name="accent_red">#DC2626</color>
+    <color name="accent_red_dim">#1ADC2626</color>
+    <color name="accent_amber">#D97706</color>
+    <color name="accent_cyan">#059669</color>
+    <color name="accent_cyan_dim">#1A059669</color>
+    <color name="accent_cyan_container">#1A059669</color>
+
+    <!-- Typography -->
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_muted">#94A3B8</color>
+
+    <!-- Interactive elements -->
+    <color name="nav_item_selected">#1A059669</color>
+    <color name="nav_item_unselected">#00000000</color>
+    <color name="switch_track_off">#CBD5E1</color>
+</resources>

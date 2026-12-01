@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<VIVO_Theme_Values>
+  <color name="origin_settings_bg_rom13">#00000000</color>
+  <color name="origin_settings_actionbar_bg">#00000000</color>
+  <color name="origin_settings_title_bg">#00000000</color>
+  <color name="origin_settings_search_bg">#00000000</color>
+  <color name="origin_settings_header_bg">#00000000</color>
+  <color name="origin_settings_appbar_bg">#00000000</color>
+  <color name="origin_actionbar_bg">#00000000</color>
+  <color name="action_bar_background">#00000000</color>
+  <color name="action_bar_bg">#00000000</color>
+  <color name="action_bar_bg_light">#00000000</color>
+  <color name="vivo_actionbar_bg">#00000000</color>
+  <color name="vivo_titlebar_bg">#00000000</color>
+  <color name="vivo_search_bar_bg">#00000000</color>
+  <color name="vivo_common_titlebar_background">#00000000</color>
+  <color name="vivo_titlebar_background">#00000000</color>
+  <color name="vivo_search_layout_background">#00000000</color>
+  <color name="search_bar_background">#00000000</color>
+  <color name="settings_bar_background">#00000000</color>
+  <color name="homepage_header_background">#00000000</color>
+  <color name="search_layout_bg">#00000000</color>
+  <color name="vivo_search_view_bg">#00000000</color>
+  <color name="vivo_searchview_bg">#00000000</color>
+  <color name="top_level_settings_background">#00000000</color>
+  <color name="settings_background">#00000000</color>
+  <color name="settings_window_background">#00000000</color>
+  <color name="vigour_actionbar_bg">#00000000</color>
+  <color name="vigour_titlebar_bg">#00000000</color>
+  <color name="vivo_titlebar_bg_color">#00000000</color>
+  <color name="vivo_titlebar_title_bg">#00000000</color>
+  <color name="vivo_header_bg">#00000000</color>
+  <color name="vivo_common_header_bg">#00000000</color>
+  <color name="vivo_app_bar_bg">#00000000</color>
+  <color name="vivo_search_bar_background">#00000000</color>
+  <color name="vivo_searchview_background">#00000000</color>
+</VIVO_Theme_Values>

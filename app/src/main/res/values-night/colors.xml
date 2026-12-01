@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Reference Palette (OriginOS / Dark Mint) -->
+    <color name="bg_main">#0E1219</color>
+    <color name="bg_drawer">#121620</color>
+    <color name="bg_nav_bar">#11151F</color>
+    <color name="bg_surface">#161B26</color>
+    <color name="bg_surface_card">#1A212D</color>
+    <color name="bg_surface_inset">#121722</color>
+    <color name="card_stroke">#242D3C</color>
+    <color name="divider_color">#1F2736</color>
+
+    <!-- Aliases for safety -->
+    <color name="card_bg">#1A212D</color>
+    <color name="card_bg_secondary">#121722</color>
+    <color name="surface_card">#1A212D</color>
+    <color name="surface_card_secondary">#121722</color>
+    <color name="card_border">#242D3C</color>
+    <color name="divider">#1F2736</color>
+
+    <!-- Primary Accent: Mint Emerald (#34D399 / #6EE7B7) -->
+    <color name="accent_mint">#34D399</color>
+    <color name="accent_mint_dim">#2634D399</color>
+    <color name="accent_mint_light">#6EE7B7</color>
+    <color name="accent_mint_dark">#064E3B</color>
+    <color name="accent_mint_ripple">#2634D399</color>
+    <color name="accent_mint_stroke">#4D34D399</color>
+
+    <!-- Secondary Accents -->
+    <color name="accent_blue">#3B82F6</color>
+    <color name="accent_blue_dim">#263B82F6</color>
+    <color name="accent_green">#34D399</color>
+    <color name="accent_green_dim">#2634D399</color>
+    <color name="accent_red">#EF4444</color>
+    <color name="accent_red_dim">#26EF4444</color>
+    <color name="accent_amber">#F59E0B</color>
+
+    <!-- Typography -->
+    <color name="text_primary">#F3F4F6</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_muted">#525D6F</color>
+
+    <!-- Interactive elements -->
+    <color name="nav_item_selected">#2634D399</color>
+    <color name="nav_item_unselected">#00000000</color>
+    <color name="switch_track_off">#262F3E</color>
+</resources>

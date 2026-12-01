@@ -1,0 +1,2007 @@
+package com.nefanizzz.neorigin.ui;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.res.Configuration;
+
+import com.nefanizzz.neorigin.ConfigConstants;
+
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+
+/** App string localizations (ru, en, vi). */
+public class Localization {
+
+    public static final String LANG_RU = "ru";
+    public static final String LANG_EN = "en";
+    public static final String LANG_VI = "vi";
+
+    private static String sCurrentLanguage = LANG_RU;
+    private static final Map<String, Map<String, String>> sTranslations = new HashMap<>();
+
+    static {
+        initRussian();
+        initEnglish();
+        initVietnamese();
+    }
+
+    public static void init(Context context) {
+        if (context == null) return;
+        SharedPreferences prefs = context.getSharedPreferences(ConfigConstants.PREFS_NAME, Context.MODE_PRIVATE);
+        sCurrentLanguage = prefs.getString("pref_lang", LANG_RU);
+    }
+
+    public static void setLanguage(Context context, String lang) {
+        if (lang == null || (!LANG_RU.equals(lang) && !LANG_EN.equals(lang) && !LANG_VI.equals(lang))) {
+            lang = LANG_RU;
+        }
+        sCurrentLanguage = lang;
+        if (context != null) {
+            SharedPreferences prefs = context.getSharedPreferences(ConfigConstants.PREFS_NAME, Context.MODE_PRIVATE);
+            prefs.edit().putString("pref_lang", lang).apply();
+        }
+    }
+
+    public static String getLanguage() {
+        return sCurrentLanguage;
+    }
+
+    public static Context wrapContext(Context context) {
+        if (context == null) return null;
+        try {
+            SharedPreferences prefs = context.getSharedPreferences(ConfigConstants.PREFS_NAME, Context.MODE_PRIVATE);
+            sCurrentLanguage = prefs.getString("pref_lang", LANG_RU);
+        } catch (Throwable ignored) {}
+        String lang = getLanguage();
+        Locale locale = new Locale(lang);
+        Locale.setDefault(locale);
+        Configuration config = new Configuration(context.getResources().getConfiguration());
+        config.setLocale(locale);
+        return context.createConfigurationContext(config);
+    }
+
+    public static boolean isRussian() {
+        return LANG_RU.equals(sCurrentLanguage);
+    }
+
+    public static String get(String key) {
+        Map<String, String> langMap = sTranslations.get(sCurrentLanguage);
+        if (langMap != null && langMap.containsKey(key)) {
+            return langMap.get(key);
+        }
+        // Fallback to Russian
+        Map<String, String> ruMap = sTranslations.get(LANG_RU);
+        if (ruMap != null && ruMap.containsKey(key)) {
+            return ruMap.get(key);
+        }
+        return key;
+    }
+
+    public static String get(String key, Object... args) {
+        String template = get(key);
+        try {
+            return String.format(template, args);
+        } catch (Exception e) {
+            return template;
+        }
+    }
+
+    // 1. RUSSIAN DICTIONARY (РУССКИЙ ЯЗЫК)
+    private static void initRussian() {
+        Map<String, String> ru = new HashMap<>();
+
+        // Navigation, Headers & Core Status
+        ru.put("app_name", "NeOrigin");
+        ru.put("app_subtitle", "OriginOS 6 Suite");
+        ru.put("nav_home", "Главная");
+        ru.put("nav_modules", "Модули");
+        ru.put("nav_settings", "Настройки");
+        ru.put("nav_about", "О программе");
+        ru.put("nav_island", "Dynamic Island");
+        ru.put("nav_power", "PowerMenu++");
+        ru.put("nav_center", "CenterMenu++");
+        ru.put("nav_banner", "AboutBanner++");
+        ru.put("nav_actions", "Root Actions");
+        ru.put("nav_google", "Google Search");
+        ru.put("author_label", "Автор: TG - NeFaniZzz");
+        ru.put("author_name", "TG - NeFaniZzz");
+
+        // Google Search Module (Circle to Search & Gemini Assistant)
+        ru.put("mod_google_title", "Google Search");
+        ru.put("mod_google_desc", "Circle to Search и вызов Gemini / Assistant");
+        ru.put("google_title", "Google Search");
+        ru.put("google_subtitle", "Circle to Search & цифровой ассистент Gemini");
+        ru.put("google_sec_cts", "ПОИСК ПО КРУГУ (CIRCLE TO SEARCH)");
+        ru.put("google_cts_master", "Circle to Search (CTS)");
+        ru.put("google_cts_master_desc", "Активирует системный сервис Contextual Search для вызова поиска Google на любом экране");
+        ru.put("google_cts_home", "Удержание кнопки «Домой»");
+        ru.put("google_cts_home_desc", "Запуск Circle to Search долгим нажатием на кнопку «Домой» при 3-кнопочной навигации");
+        ru.put("google_cts_gesture", "Удержание полоски жестов");
+        ru.put("google_cts_gesture_desc", "Запуск Circle to Search долгим нажатием по центру нижней полоски навигации");
+        ru.put("google_sec_assistant", "КНОПКА ПИТАНИЯ (POWER BUTTON)");
+        ru.put("google_power_assistant", "Google Assistant / Gemini вместо Jovi");
+        ru.put("google_power_assistant_desc", "Удержание кнопки питания 0.5 сек открывает Gemini / Google Assistant вместо Jovi Voice");
+        ru.put("google_sec_actions", "ДЕЙСТВИЯ И ТЕСТ");
+        ru.put("google_btn_launch_cts", "Запустить Circle to Search");
+        ru.put("google_sec_info", "ТРЕБОВАНИЯ И НАСТРОЙКА");
+        ru.put("google_info_text", "• Требуется установленное приложение Google (Google App).\n• В настройках системы выберите Google или Gemini в качестве цифрового ассистента по умолчанию.\n• В LSPosed в области действия модуля (Scope) отметьте:\n  1. Системный фреймворк (android)\n  2. System UI (com.android.systemui)\n  3. UpSlide (com.vivo.upslide)\n  4. Google App (com.google.android.googlequicksearchbox)\n• После первого включения выполните программную перезагрузку (Soft Reboot).");
+        ru.put("cts_tile_label", "Circle to Search");
+        ru.put("cts_tile_subtitle", "Поиск по экрану");
+
+        ru.put("core_active", "Активен • v%s");
+        ru.put("core_active_caps", "АКТИВЕН • v%s");
+        ru.put("core_pending", "Не активен в LSPosed");
+        ru.put("core_pending_caps", "НЕ АКТИВЕН В LSPOSED");
+        ru.put("core_not_installed", "Не активен");
+        ru.put("core_not_installed_caps", "НЕ АКТИВЕН");
+        ru.put("core_activate_prompt", "Активируйте модуль NeOrigin в LSPosed");
+        ru.put("status_offline_title", "Модуль не активен");
+        ru.put("status_offline_sub", "Требуется активация в LSPosed");
+        ru.put("status_offline_desc", "Модуль не активен в LSPosed. Включите NeOrigin в диспетчере LSPosed и перезагрузите SystemUI.");
+        ru.put("status_pending_title", "NeOrigin (v%s)");
+        ru.put("status_pending_sub", "Ожидает активации в LSPosed");
+        ru.put("status_pending_desc", "Включите NeOrigin в диспетчере LSPosed и перезагрузите SystemUI (или выполните быстрый перезапуск).");
+        ru.put("status_step1", "Откройте менеджер LSPosed");
+        ru.put("status_step2", "Включите модуль NeOrigin (отметьте System UI)");
+        ru.put("status_step3", "Перезапустите SystemUI");
+        ru.put("status_step1_pending", "Откройте менеджер LSPosed");
+        ru.put("status_step2_pending", "Включите «NeOrigin» (отметьте System UI)");
+        ru.put("status_step3_pending", "Перезапустите SystemUI");
+        ru.put("link_about", "О программе  ›");
+        ru.put("status_online_title", "NeOrigin");
+        ru.put("status_online_sub", "Модуль активен");
+
+        // Home & Modules Section Headers
+        ru.put("section_available_modules", "ДОСТУПНЫЕ МОДУЛИ");
+        ru.put("section_active_tweaks", "АКТИВНЫЕ ТВЕРКИ");
+        ru.put("section_modules", "МОДУЛИ");
+
+        // Module Cards Descriptions
+        ru.put("mod_island_title", "Dynamic Island");
+        ru.put("mod_island_desc", "Добавляет сторонние плееры и события в остров");
+        ru.put("mod_power_title", "PowerMenu++");
+        ru.put("mod_power_desc", "Настраивает меню питания и 4-й слайдер");
+        ru.put("mod_power_active", "4-й слайдер активен");
+        ru.put("mod_center_title", "CenterMenu++");
+        ru.put("mod_center_desc", "Шторка, переключение 144 Гц и параметры сенсора");
+        ru.put("mod_banner_title", "О телефоне");
+        ru.put("mod_banner_desc", "Кастомный баннер и характеристики в «О телефоне»");
+        ru.put("mod_actions_title", "Root Actions");
+        ru.put("mod_actions_desc", "Быстрые действия и перезапуски процессов");
+
+        // Common Buttons & Actions
+        ru.put("btn_restart_systemui", "Перезапустить SystemUI");
+        ru.put("btn_back", "Назад");
+        ru.put("btn_apply", "Применить");
+        ru.put("btn_save", "Сохранить");
+        ru.put("btn_cancel", "Отмена");
+        ru.put("btn_reset", "Сбросить");
+        ru.put("status_enabled", "Включено");
+        ru.put("status_disabled", "Выключено");
+        ru.put("status_all_players", "Все плееры");
+        ru.put("status_selective", "Выборочно");
+        ru.put("effect_label", "Эффект: %s");
+
+        // Settings Screen
+        ru.put("settings_title", "Настройки");
+        ru.put("settings_theme_section", "ОФОРМЛЕНИЕ И ТЕМА");
+        ru.put("theme_dark", "Темная тема (Черная)");
+        ru.put("theme_light", "Светлая тема (Белая)");
+        ru.put("theme_system", "Системная тема");
+        ru.put("settings_lang_section", "ЯЗЫК ИНТЕРФЕЙСА");
+        ru.put("lang_ru", "Русский");
+        ru.put("lang_en", "Английский (English)");
+        ru.put("lang_vi", "Вьетнамский (Tiếng Việt)");
+        ru.put("settings_system_section", "ИНФОРМАЦИЯ О СИСТЕМЕ");
+        ru.put("settings_backup_section", "РЕЗЕРВНОЕ КОПИРОВАНИЕ");
+        ru.put("backup_export_title", "Экспорт настроек");
+        ru.put("backup_export_desc", "Сохранить все настройки NeOrigin в файл .json");
+        ru.put("backup_import_title", "Импорт настроек");
+        ru.put("backup_import_desc", "Восстановить настройки из файла .json");
+        ru.put("backup_export_ok", "Настройки экспортированы");
+        ru.put("backup_export_fail", "Ошибка экспорта:");
+        ru.put("backup_import_ok", "Настройки импортированы");
+        ru.put("backup_import_fail", "Ошибка импорта:");
+        ru.put("backup_no_picker", "Не найден файловый менеджер");
+        ru.put("settings_core_title", "О модуле NeOrigin");
+        ru.put("settings_about_title", "О программе");
+
+        // Dynamic Island Hub
+        ru.put("island_title", "Dynamic Island");
+        ru.put("island_subtitle", "Управление островком OriginOS");
+        ru.put("island_sec_media", "МЕДИА И ЗАГРУЗКИ");
+        ru.put("island_sec_live", "ЖИВЫЕ СОБЫТИЯ И ВРЕМЯ");
+        ru.put("island_sec_system", "СИСТЕМА И ОБОРУДОВАНИЕ");
+
+        ru.put("island_cat_downloads", "Скачивания");
+        ru.put("island_cat_downloads_sub", "Браузеры, Google Play, загрузчики");
+        ru.put("island_cat_ring", "Кастомизация кольца");
+        ru.put("island_cat_ring_sub", "Стили кольца, толщина и свечение");
+        ru.put("island_cat_edge_glow", "Переливание граней (Edge Glow)");
+        ru.put("island_cat_edge_glow_sub", "Свечение контура островка и анимации");
+        ru.put("island_cat_music", "Музыка и плееры");
+        ru.put("island_cat_music_sub", "Обложки, эквалайзер и волна");
+        ru.put("island_cat_timers", "Таймеры и секундомер");
+        ru.put("island_cat_timers_sub", "Обратный отсчет Google и Vivo Часов");
+        ru.put("island_cat_calls", "Звонки и вызовы");
+        ru.put("island_cat_calls_sub", "Telegram, WhatsApp, звонилка");
+        ru.put("island_cat_taxi", "Такси и Доставка");
+        ru.put("island_cat_taxi_sub", "Яндекс Go, Uber, Еда, Самокат, Купер");
+        ru.put("island_cat_bluetooth", "Bluetooth и Наушники");
+        ru.put("island_cat_bluetooth_sub", "Заряд батареи TWS при подключении");
+        ru.put("island_cat_flashlight", "Фонарик");
+        ru.put("island_cat_flashlight_sub", "Индикатор и выключение в 1 тап");
+        ru.put("island_cat_charging", "Зарядка и аккумулятор");
+        ru.put("island_cat_charging_sub", "FlashCharge и процент батареи");
+        ru.put("island_cat_sms", "СМС-коды (OTP / 2FA)");
+        ru.put("island_cat_sms_sub", "Быстрое копирование кодов из SMS");
+        ru.put("island_lsposed_title", "Уведомления LSPosed");
+        ru.put("island_lsposed_sub", "Показывать островок при установке/обновлении модуля");
+        ru.put("island_privacy_title", "Индикатор приватности");
+        ru.put("island_privacy_sub", "Островок, когда используются микрофон или камера");
+
+        // Dynamic Island: Downloads Subscreen
+        ru.put("dl_sec_params", "ПАРАМЕТРЫ ЗАГРУЗОК");
+        ru.put("dl_enable_title", "Индикатор загрузок");
+        ru.put("dl_enable_desc", "Отображать кольцо прогресса загрузки файлов в динамическом острове");
+        ru.put("dl_all_title", "Отслеживать все приложения");
+        ru.put("dl_all_desc", "Показывать остров для любых приложений, сообщающих процент загрузки");
+        ru.put("dl_sec_apps", "ПОПУЛЯРНЫЕ ЗАГРУЗЧИКИ И БРАУЗЕРЫ");
+        ru.put("dl_custom_title", "ПОЛЬЗОВАТЕЛЬСКИЕ ПАКЕТЫ");
+        ru.put("dl_custom_hint", "com.example.downloader");
+        ru.put("dl_add_btn", "Добавить пакет");
+        ru.put("dl_pkg_added", "Пакет %s добавлен");
+
+        // Dynamic Island: Ring Style Subscreen
+        ru.put("ring_sec_style", "СТИЛЬ КОЛЬЦА ПРОГРЕССА");
+        ru.put("ring_style_default", "Стандартный (Синий)");
+        ru.put("ring_style_rainbow", "Радужное переливание (Rainbow Sweep)");
+        ru.put("ring_style_comet", "Бегающий кусочек (Chasing Comet)");
+        ru.put("ring_style_neon", "Неоновый киберпанк (Neon Cyberpunk)");
+        ru.put("ring_style_pulse", "Пульсирующее свечение (Pulse Glow)");
+        ru.put("ring_style_default_desc", "Однотонный заводской цвет приложения");
+        ru.put("ring_style_rainbow_desc", "Плавный динамический 360° радужный спектр");
+        ru.put("ring_style_comet_desc", "Яркий световой луч, бегающий по кольцу");
+        ru.put("ring_style_neon_desc", "Свечение в стиле Cyan & Magenta");
+        ru.put("ring_style_pulse_desc", "Мягкое пульсирующее свечение кольца");
+        ru.put("ring_sec_thick", "ТОЛЩИНА КОЛЬЦА");
+        ru.put("ring_thick_normal", "Стандартная (7 dp)");
+        ru.put("ring_thick_thin", "Тонкая (4.5 dp)");
+        ru.put("ring_thick_thick", "Массивная (10 dp)");
+        ru.put("ring_thick_thin_desc", "4.5 dp — аккуратная тонкая обводка");
+        ru.put("ring_thick_normal_desc", "7.0 dp — заводской стиль OriginOS");
+        ru.put("ring_thick_thick_desc", "10.0 dp — яркий выразительный контур");
+
+        // Dynamic Island: Edge Glow Subscreen
+        ru.put("edge_sec_style", "СТИЛЬ ПЕРЕЛИВАНИЯ ГРАНЕЙ");
+        ru.put("edge_style_off", "Выключено (Без подсветки)");
+        ru.put("edge_style_rainbow", "Радужный спектр (Rainbow Sweep)");
+        ru.put("edge_style_comet", "Бегающий импульс (Chasing Comet)");
+        ru.put("edge_style_neon", "Неоновый киберпанк (Neon Cyberpunk)");
+        ru.put("edge_style_pulse", "Пульсирующее дыхание (Pulse Aura)");
+        ru.put("edge_style_aurora", "Северное сияние (Golden Aurora)");
+        ru.put("edge_style_music", "Импульс музыки (Beat Runner)");
+        ru.put("edge_style_dual_comets", "Двойные кометы (Twin Comets)");
+        ru.put("edge_style_prism_crystal", "Хрустальная призма (Prism Crystal)");
+        ru.put("edge_style_off_desc", "Стандартный чёрный контур островка OriginOS");
+        ru.put("edge_style_rainbow_desc", "Плавный динамический призматический спектр");
+        ru.put("edge_style_comet_desc", "Яркий световой луч, бегающий по контуру островка");
+        ru.put("edge_style_neon_desc", "Киберпанк-свечение Cyan & Magenta");
+        ru.put("edge_style_pulse_desc", "Мягкое пульсирующее свечение контура");
+        ru.put("edge_style_aurora_desc", "Золотисто-изумрудные переливы");
+        ru.put("edge_style_music_desc", "Бегающий импульс по контуру в такт с цветом текущей музыки");
+        ru.put("edge_style_dual_comets_desc", "Две противоположные кометы Cyan и Magenta, кружащие по контуру");
+        ru.put("edge_style_prism_crystal_desc", "Алмазные переливы чистого призматического спектра");
+        ru.put("edge_sec_width", "ТОЛЩИНА СВЕЧЕНИЯ ГРАНЕЙ");
+        ru.put("edge_width_normal", "Стандартная (~3.5 dp)");
+        ru.put("edge_width_thin", "Тонкая линия (~2 dp)");
+        ru.put("edge_width_bold", "Яркая окантовка (~5.5 dp)");
+        ru.put("edge_width_thin_desc", "Аккуратная тонкая светящаяся линия");
+        ru.put("edge_width_normal_desc", "Сбалансированная ширина свечения граней");
+        ru.put("edge_width_bold_desc", "Широкий выразительный светящийся контур");
+        ru.put("edge_sec_options", "ПОВЕДЕНИЕ ПРИ РАСКРЫТИИ");
+        ru.put("edge_opt_persist", "Сохранять свечение при открытии");
+        ru.put("edge_opt_persist_desc", "Грани продолжают переливаться, когда островок открыт в большую карточку");
+
+        // Dynamic Island Hub: Spot Glow (Переливание динамического острова)
+        ru.put("island_cat_spot_glow", "Переливание динамического острова");
+        ru.put("island_cat_spot_glow_sub", "Мягкие световые пятна внутри островка");
+
+        // Dynamic Island: Spot Glow Subscreen
+        ru.put("spot_sec_style", "СТИЛЬ СВЕТОВЫХ ПЯТЕН");
+        ru.put("spot_style_off", "Выключено");
+        ru.put("spot_style_off_desc", "Стандартный вид без световых пятен");
+        ru.put("spot_style_aurora", "Северное сияние (Aurora)");
+        ru.put("spot_style_aurora_desc", "Нежные изумрудные и фиолетовые пятна, скользящие по островку");
+        ru.put("spot_style_sunset", "Закатная дымка (Sunset Aura)");
+        ru.put("spot_style_sunset_desc", "Тёплые персиковые и розовые блики, мягко колышущиеся в уголке");
+        ru.put("spot_style_nebula", "Космическая туманность (Deep Nebula)");
+        ru.put("spot_style_nebula_desc", "Мягкий аквамарин и глубокий индиго в маленьком кусочке островка");
+        ru.put("spot_style_opal", "Лунный перламутр (Moonlight Opal)");
+        ru.put("spot_style_opal_desc", "Нежнейшее серебристо-лавандовое лунное свечение");
+        ru.put("spot_style_music", "Цвет музыки (Dynamic Album Glow)");
+        ru.put("spot_style_music_desc", "Амбиентное пятно в тон текущего трека/альбома");
+        ru.put("spot_style_prism", "Радужный туман (Prism Mist)");
+        ru.put("spot_style_prism_desc", "Мягкие спектральные блики, медленно перетекающие по островку");
+        ru.put("spot_style_liquid_wave", "Неоновая волна (Liquid Wave)");
+        ru.put("spot_style_liquid_wave_desc", "Плавные неоновые синусоидальные волны с ярким гребнем");
+        ru.put("spot_style_music_wave", "Волна в цвет трека (Dynamic Wave)");
+        ru.put("spot_style_music_wave_desc", "Жидкая волна, адаптирующаяся под цвет текущей музыки");
+        ru.put("spot_style_stardust", "Звёздная пыль / Светлячки (Stardust)");
+        ru.put("spot_style_stardust_desc", "Парящие мерцающие микрочастицы с орбитальным движением");
+        ru.put("spot_style_laser_beam", "Кибер-лазер (Cyber Laser Beam)");
+        ru.put("spot_style_laser_beam_desc", "Футуристический неоновый горизонт со скользящим бликом");
+        ru.put("spot_style_aurora_curtains", "Шлейфы Авроры (Aurora Curtains)");
+        ru.put("spot_style_aurora_curtains_desc", "Вертикальные струящиеся полотна северного сияния");
+        ru.put("spot_style_holo_prism", "Голографический спектр (Holo Prism)");
+        ru.put("spot_style_holo_prism_desc", "Динамический радужно-металлический глянец под углом");
+        ru.put("spot_style_solar_flare", "Огненная плазма (Solar Flare)");
+        ru.put("spot_style_solar_flare_desc", "Восходящие языки солнечной плазмы, пульсирующие от ритма");
+
+        ru.put("spot_sec_size", "РАЗМЕР И ЗАПОЛНЕНИЕ ПЯТНА");
+        ru.put("spot_size_compact", "Компактное пятнышко (~30%)");
+        ru.put("spot_size_compact_desc", "Заполняет только маленький краешек островка");
+        ru.put("spot_size_medium", "Мягкое пятно (~42%)");
+        ru.put("spot_size_medium_desc", "Сбалансированное нежное пятно в уголке островка");
+        ru.put("spot_size_wide", "Широкая аура (~55%)");
+        ru.put("spot_size_wide_desc", "Плавное рассеивание света вдоль половины островка");
+
+        ru.put("spot_sec_conditions", "УСЛОВИЯ ОТОБРАЖЕНИЯ");
+        ru.put("spot_only_music", "Только при воспроизведении музыки");
+        ru.put("spot_only_music_desc", "Пятна появляются только когда играет музыка. Если выключено — светятся всегда");
+        ru.put("spot_opt_persist", "Сохранять при раскрытии в карточку");
+        ru.put("spot_opt_persist_desc", "Мягкие блики остаются активными, когда островок развернут в карточку");
+
+        ru.put("spot_sec_alpha", "ПРОЗРАЧНОСТЬ ПЕРЕЛИВАНИЯ");
+        ru.put("spot_alpha_25", "25% (Нежная дымка)");
+        ru.put("spot_alpha_25_desc", "Едва заметный тонкий оттенок");
+        ru.put("spot_alpha_50", "50% (Умеренная)");
+        ru.put("spot_alpha_50_desc", "Мягкое ненавязчивое свечение");
+        ru.put("spot_alpha_75", "75% (Насыщенная)");
+        ru.put("spot_alpha_75_desc", "Стандартная выразительная подсветка");
+        ru.put("spot_alpha_100", "100% (Максимальная)");
+        ru.put("spot_alpha_100_desc", "Яркий плотный цвет");
+        ru.put("spot_alpha_slider_desc", "Плавная регулировка интенсивности свечения переливаний от 0% до 100%");
+
+        // Dynamic Island: Expanded Background Subscreen
+        ru.put("island_cat_expanded_bg", "Фон большого островка");
+        ru.put("island_cat_expanded_bg_sub", "Кастомное фото и прозрачность в развернутом виде");
+        ru.put("island_bg_title", "Фон большого островка");
+        ru.put("island_bg_subtitle", "Кастомное фото на фоне раскрытого островка");
+        ru.put("island_bg_master", "Включить фон островка");
+        ru.put("island_bg_master_desc", "Отображать фото на фоне при раскрытии острова (медиаплеер, карточки)");
+        ru.put("island_bg_sec_preview", "ПРЕДОСМОТР И ИЗОБРАЖЕНИЕ");
+        ru.put("island_bg_btn_pick", "Выбрать изображение");
+        ru.put("island_bg_btn_reset", "Сбросить фон");
+        ru.put("island_bg_sec_alpha", "ПРОЗРАЧНОСТЬ ИЗОБРАЖЕНИЯ");
+        ru.put("island_bg_alpha_label", "Непрозрачность: %d%%");
+        ru.put("island_bg_alpha_desc", "Регулирует видимость картинки на черном фоне острова. Фон находится строго позади кнопок и текста.");
+        ru.put("island_bg_toast_saved", "Фон островка сохранен");
+        ru.put("island_bg_toast_reset", "Фон островка сброшен");
+        ru.put("island_bg_no_image", "Изображение еще не выбрано");
+        ru.put("island_bg_mock_title", "Origin Track — Now Playing");
+        ru.put("island_bg_mock_artist", "Vivo Music Player");
+
+        // Dynamic Island: Music Subscreen
+        ru.put("music_sec_params", "ПАРАМЕТРЫ МУЗЫКИ");
+        ru.put("music_allow_all", "Разрешить все плееры");
+        ru.put("music_allow_all_desc", "Автоматически выводить в остров любые музыкальные приложения");
+        ru.put("music_lockscreen", "Отображать на экране блокировки");
+        ru.put("music_lockscreen_desc", "Показывать музыкальную капсулу на экране блокировки");
+        ru.put("music_sec_players", "ПОПУЛЯРНЫЕ МЕДИАПЛЕЕРЫ");
+        ru.put("music_custom_packages", "ДОПОЛНИТЕЛЬНЫЕ МУЗЫКАЛЬНЫЕ ПАКЕТЫ");
+        ru.put("dl_custom_packages", "ДОПОЛНИТЕЛЬНЫЕ ПАКЕТЫ ЗАГРУЗОК");
+
+        // Dynamic Island: Timers
+        ru.put("timers_sec_params", "ТАЙМЕРЫ И СЕКУНДОМЕР");
+        ru.put("timers_enable", "Отображать таймеры");
+        ru.put("timers_enable_desc", "Показывать обратный отсчет в капсуле островка");
+
+        // Dynamic Island: Bluetooth
+        ru.put("bt_sec_params", "BLUETOOTH И НАУШНИКИ");
+        ru.put("bt_enable", "Всплывающий остров при подключении");
+        ru.put("bt_enable_desc", "Показывает всплывающую капсулу с процентом заряда при подключении наушников");
+
+        // Dynamic Island: Flashlight
+        ru.put("flash_sec_params", "ФОНАРИК");
+        ru.put("flash_enable", "Островок фонарика");
+        ru.put("flash_enable_desc", "Показывает индикатор работы фонарика и позволяет выключить его в 1 касание");
+
+        // Dynamic Island: Charging
+        ru.put("charge_sec_params", "ЗАРЯДКА И АККУМУЛЯТОР");
+        ru.put("charge_enable", "Индикатор FlashCharge");
+        ru.put("charge_enable_desc", "Красивая анимация зарядки и процент батареи");
+
+        // Dynamic Island: Calls
+        ru.put("calls_sec_params", "ВЫЗОВЫ И ЗВОНКИ");
+        ru.put("calls_enable", "Индикатор активного звонка");
+        ru.put("calls_enable_desc", "Таймер звонка для Telegram, WhatsApp и телефонной книги");
+
+        // Dynamic Island: Taxi
+        ru.put("taxi_sec_params", "ТАКСИ И ДОСТАВКА");
+        ru.put("taxi_enable", "Статус поездки и курьера");
+        ru.put("taxi_enable_desc", "Капсула для Яндекс Go, Uber, Яндекс Еда, Самокат, Купер");
+
+        // Dynamic Island: SMS OTP
+        ru.put("sms_sec_params", "СМС-КОДЫ ПОДТВЕРЖДЕНИЯ");
+        ru.put("sms_enable", "Быстрое копирование OTP кодов");
+        ru.put("sms_enable_desc", "Отображает код подтверждения в островке и копирует в буфер обмена по нажатию");
+
+        // PowerMenu++ Screen
+        ru.put("power_title", "PowerMenu++");
+        ru.put("power_subtitle", "Настраивает меню питания и добавляет слайдер");
+        ru.put("power_master", "Включен");
+        ru.put("power_master_desc", "Отображать 4-й слайдер быстрой перезагрузки в диалоге");
+        ru.put("power_sec_params", "ПАРАМЕТРЫ И ОФОРМЛЕНИЕ");
+        ru.put("power_spacing", "Симметричные отступы кнопок");
+        ru.put("power_spacing_desc", "Равное расстояние между Soft Reboot, Выключением и Перезагрузкой");
+        ru.put("power_slider_below_reboot", "Положение: под кнопкой перезагрузки");
+        ru.put("power_slider_below_reboot_desc", "Размещает кнопку Soft Reboot под перезагрузкой вместо верхнего положения над выключением");
+        ru.put("power_longpress", "Долгий тап по кнопке 'Перезагрузка'");
+        ru.put("power_longpress_desc", "Запуск Soft Reboot при удержании стандартной кнопки Reboot");
+        ru.put("power_slider_label", "Текст на слайдере:");
+        ru.put("power_saved_toast", "Текст сохранен");
+        ru.put("power_default_text", "soft reboot");
+        ru.put("music_blacklist_packages", "ЧЕРНЫЙ СПИСОК ПЛЕЕРОВ");
+        ru.put("dl_blacklist_packages", "ЧЕРНЫЙ СПИСОК ЗАГРУЗОК");
+        ru.put("about_version_format", "Версия %s");
+        ru.put("about_hero_subtitle", "Расширяйте возможности OriginOS 6.");
+
+        // Root Actions Screen
+        ru.put("actions_title", "Root Actions");
+        ru.put("actions_subtitle", "Быстрые действия и перезапуски процессов");
+        ru.put("actions_sec_reboot", "БЫСТРАЯ ПЕРЕЗАГРУЗКА");
+        ru.put("actions_reboot_desc", "Перезапуск Zygote и пользовательского пространства за 5-7 секунд. Сохраняет временный Root (Temp Root), мгновенно обновляет LSPosed модули.");
+        ru.put("actions_reboot_btn", "Выполнить Soft Reboot");
+        ru.put("actions_reboot_confirm_title", "Быстрая перезагрузка");
+        ru.put("actions_reboot_confirm_msg", "Выполнить Soft Reboot? Android Runtime и Zygote перезапустятся за несколько секунд.");
+        ru.put("actions_sec_systemui", "СИСТЕМНЫЙ ИНТЕРФЕЙС");
+        ru.put("actions_systemui_desc", "Перезапуск процесса com.android.systemui. Применяет изменения в шторке, статус-баре и меню питания без перезагрузки системы.");
+        ru.put("actions_systemui_btn", "Перезапустить SystemUI");
+        ru.put("actions_systemui_toast", "SystemUI перезапущен");
+        ru.put("actions_sec_music", "СЛУЖБА МУЗЫКИ");
+        ru.put("actions_music_desc", "Перезапуск процесса com.vivo.musicwidgetmix для мгновенного обновления поддерживаемых плееров острова.");
+        ru.put("actions_music_btn", "Перезапустить службу музыки");
+        ru.put("actions_music_toast", "Служба музыки перезапущена");
+
+        // CenterMenu++ Screen
+        ru.put("cm_title", "CenterMenu++");
+        ru.put("cm_subtitle", "Управление шторкой, частотой 144 Гц и сенсором");
+        ru.put("cm_qs_section", "БЫСТРЫЕ НАСТРОЙКИ (ШТОРКА)");
+        ru.put("cm_tile_title", "Кнопка переключения 144 Гц");
+        ru.put("cm_tile_desc", "Добавляет переключатель в шторку уведомлений. Позволяет включать и отключать 144 Гц в одно нажатие через Root без открытия приложения.");
+        ru.put("cm_tile_add_btn", "Добавить элемент в шторку");
+        ru.put("cm_tile_added", "Тайл успешно добавлен в шторку!");
+        ru.put("cm_tile_exists", "Тайл уже присутствует в шторке");
+        ru.put("cm_hz_section", "РЕЖИМ ЧАСТОТЫ ОБНОВЛЕНИЯ");
+        ru.put("cm_hz_144", "144 Гц (Экстремальная плавность)");
+        ru.put("cm_hz_120", "120 Гц (Высокая плавность)");
+        ru.put("cm_hz_60", "60 Гц (Энергосбережение)");
+        ru.put("cm_hz_reset", "Стандартная (Сброс интерполяции)");
+        ru.put("cm_touch_section", "ДИСКРЕТИЗАЦИЯ СЕНСОРА (MEMC)");
+        ru.put("cm_touch_180", "180 Гц (Рекомендуется для 144 Гц)");
+        ru.put("cm_touch_300", "300 Гц (Максимальный игровой отклик)");
+        ru.put("cm_boost_section", "УСКОРЕНИЕ ОТКЛИКА СЕНСОРА");
+        ru.put("cm_boost_ultra", "Ультра отклик (Параметры 1,7,7,7)");
+        ru.put("cm_boost_norm", "Стандартный отклик (Параметры 0,3,3,3)");
+        ru.put("cm_actions_section", "ДЕЙСТВИЯ");
+        ru.put("cm_apply_btn", "Применить настройки сейчас");
+        ru.put("cm_reset_btn", "Сбросить на заводские параметры");
+        ru.put("cm_applied_toast", "Настройки CenterMenu успешно применены!");
+        ru.put("cm_err_root", "Ошибка применения: требуется Root доступ");
+        ru.put("cm_reset_toast", "Заводские настройки восстановлены");
+
+        // About Phone Screen
+        ru.put("banner_title", "О телефоне");
+        ru.put("banner_subtitle", "Кастомный баннер и характеристики в разделе «О телефоне»");
+        ru.put("banner_sec_banner", "БАННЕР «О ТЕЛЕФОНЕ»");
+        ru.put("banner_btn_pick", "Выбрать изображение из галереи");
+        ru.put("banner_label_zoom", "Масштабирование (Zoom)");
+        ru.put("banner_label_x", "Смещение по горизонтали");
+        ru.put("banner_label_y", "Смещение по вертикали");
+        ru.put("banner_sec_specs", "ПОДМЕНА ХАРАКТЕРИСТИК");
+        ru.put("not_working", "НЕ РАБОТАЕТ");
+        ru.put("banner_label_device", "Имя устройства (Модель)");
+        ru.put("banner_hint_orig_device", "Что заменить (например: %s)");
+        ru.put("banner_hint_new_device", "Новое имя устройства");
+        ru.put("banner_label_cpu", "Процессор (SoC)");
+        ru.put("banner_hint_orig_cpu", "Что заменить (например: Snapdragon 8s Gen 3)");
+        ru.put("banner_hint_new_cpu", "Новый процессор");
+        ru.put("banner_label_ram", "Оперативная память (RAM)");
+        ru.put("banner_hint_orig_ram", "Что заменить (например: 12 ГБ)");
+        ru.put("banner_hint_new_ram", "Новый объем памяти (например: 16 ГБ + 16 ГБ)");
+        ru.put("banner_label_storage", "Память телефона (ROM)");
+        ru.put("banner_hint_new_storage", "Новый объем накопителя (например: 512 ГБ / 1 ТБ)");
+        ru.put("banner_label_battery", "Емкость батареи");
+        ru.put("banner_hint_new_battery", "Новая емкость (например: 6500 mAh)");
+        ru.put("banner_label_chip", "Чип (Графика / NPU)");
+        ru.put("banner_hint_new_chip", "Новый чип (например: Графический чип Turbo)");
+        ru.put("banner_sec_actions", "ДЕЙСТВИЯ");
+        ru.put("banner_btn_save", "Применить изменения");
+        ru.put("banner_btn_reset", "Сбросить баннер и подмену");
+        ru.put("banner_toast_saved", "Настройки сохранены!");
+        ru.put("banner_toast_reset", "Настройки сброшены");
+
+        // About Screen
+        ru.put("about_motto", "Расширяйте возможности OriginOS 6.");
+        ru.put("about_sec_info", "О ПРОГРАММЕ");
+        ru.put("about_author_label", "Автор");
+        ru.put("about_github", "GitHub");
+        ru.put("about_telegram", "Telegram");
+        ru.put("about_core_status", "Статус в LSPosed");
+        ru.put("about_core_active_val", "Активен (v%s)");
+
+        // Tiles
+        ru.put("tile_on_toast", "144 Hz активирован");
+        ru.put("tile_off_toast", "144 Hz отключен");
+        ru.put("tile_err_toast", "Ошибка применения 144 Hz: проверьте Root");
+        ru.put("tile_sub_on", "Включено");
+        ru.put("tile_sub_off", "Выключено");
+
+        // Dynamic Island Additions
+        ru.put("dl_percent_outside_title", "Проценты перед кругом");
+        ru.put("dl_percent_outside_desc", "Выносит цифры процентов загрузки левее прогресс-бара");
+        ru.put("dl_exit_anim_title", "Анимация сворачивания в остров");
+        ru.put("dl_exit_anim_desc", "При выходе из приложения окно плавно улетает в остров загрузки");
+        ru.put("dl_speed_pill_title", "Окно скорости рядом с островом");
+        ru.put("dl_speed_pill_desc", "Отображает скорость скачивания в реальном времени во втором островке");
+        ru.put("music_aod_cover", "Обложка трека на Always-On Display");
+        ru.put("music_aod_cover_desc", "Показывает компактную закругленную обложку трека на экране AOD");
+        ru.put("music_cover_flip", "3D анимация смены трека (Flip)");
+        ru.put("music_cover_flip_desc", "Переворот обложки трека в 3D при нажатии кнопки следующий/предыдущий трек в раскрытом острове (RealmeUI / ColorOS)");
+        ru.put("spot_sec_speed", "ДИНАМИКА И ПУЛЬСАЦИЯ");
+        ru.put("spot_speed_smooth", "Плавный туман");
+        ru.put("spot_speed_smooth_desc", "Мягкое размеренное свечение без рывков");
+        ru.put("spot_speed_bouncy", "Ритмичный пар под бит");
+        ru.put("spot_speed_bouncy_desc", "Пятна подпрыгивают и пульсируют в такт музыке");
+        ru.put("spot_speed_turbo", "Турбо динамика");
+        ru.put("spot_speed_turbo_desc", "Быстрый экспрессивный танец пятен под ритм");
+
+        // System Font Module
+        ru.put("mod_font_title", "Шрифт системы");
+        ru.put("mod_font_desc", "Замена шрифта во всей системе с историей · НЕСТАБИЛЬНО");
+        ru.put("mod_shade_title", "Размытие Центра управления");
+        ru.put("mod_shade_desc", "Регулировка радиуса размытия шторки и Центра управления · НЕСТАБИЛЬНО");
+        ru.put("shade_title", "Размытие Центра управления");
+        ru.put("shade_subtitle", "Чистая регулировка радиуса, без артефактов жидкого стекла");
+        ru.put("shade_sec_general", "ПАРАМЕТРЫ РАЗМЫТИЯ");
+        ru.put("shade_enable_title", "Включить размытие шторки/ЦУ");
+        ru.put("shade_enable_desc", "Применяет масштаб радиуса к фону шторки и Центра управления");
+        ru.put("shade_radius_title", "Радиус размытия");
+        ru.put("shade_radius_desc", "100% — как в системе, выше — сильнее размытие");
+        ru.put("shade_note", "Независимый модуль: меняется только радиус размытия шторки/Центра управления. Не включает экспериментальное «жидкое стекло», поэтому цвета активных плиток и размытие не ломаются при переключении функций.");
+        ru.put("shade_unstable_title", "⚠️ СТАТУС: НЕСТАБИЛЬНО (UNSTABLE)");
+        ru.put("shade_unstable_desc", "Размытие может задевать интерфейс громкости и другие системные панели — они делят поверхность со шторкой. Используйте на свой риск.");
+        ru.put("mod_clock_title", "Часы с секундами");
+        ru.put("mod_clock_desc", "Показывать секунды в статус-баре (23:50:23)");
+        ru.put("clock_title", "Часы с секундами");
+        ru.put("clock_subtitle", "Секунды в часах статус-бара");
+        ru.put("clock_sec_general", "ПАРАМЕТРЫ");
+        ru.put("clock_seconds_title", "Показывать секунды");
+        ru.put("clock_seconds_desc", "Формат времени ЧЧ:ММ:СС в статус-баре");
+        ru.put("clock_note", "Часы в статус-баре начнут обновляться каждую секунду. Формат 12/24 ч берётся из системных настроек.");
+        ru.put("nav_font", "Шрифт системы");
+        ru.put("font_title", "Шрифт системы");
+        ru.put("font_subtitle", "Замена шрифта во всей системе");
+        ru.put("font_unstable_title", "⚠️ СТАТУС: НЕСТАБИЛЬНО (UNSTABLE)");
+        ru.put("font_unstable_desc", "Функция экспериментальная. На OriginOS 6 шрифт сейчас применяется не во всех приложениях (часто только в Настройках). Приложения со своими встроенными шрифтами (Telegram, игры, браузеры) этим способом не меняются.");
+        ru.put("font_sec_general", "ОСНОВНЫЕ ПАРАМЕТРЫ");
+        ru.put("font_enable_title", "Включить кастомный шрифт системы");
+        ru.put("font_enable_desc", "Применяет выбранный шрифт для всех приложений и шторки");
+        ru.put("font_current_label", "ТЕКУЩИЙ ШРИФТ");
+        ru.put("font_none_selected", "Системный шрифт по умолчанию");
+        ru.put("font_btn_pick", "Выбрать шрифт (.ttf / .otf)");
+        ru.put("font_sec_preview", "ПРЕДПРОСМОТР ШРИФТА");
+        ru.put("font_preview_sample_ru", "Съешь же ещё этих мягких французских булок, да выпей чаю. 1234567890");
+        ru.put("font_preview_sample_en", "The quick brown fox jumps over the lazy dog. 1234567890");
+        ru.put("font_preview_regular", "Обычный (Regular 400)");
+        ru.put("font_preview_medium", "Средний (Medium 500)");
+        ru.put("font_preview_bold", "Жирный (Bold 700)");
+        ru.put("font_sec_history", "ИСТОРИЯ ШРИФТОВ");
+        ru.put("font_history_empty", "История пуста. Выберите шрифт из файла выше.");
+        ru.put("font_apply_btn", "Применить");
+        ru.put("font_delete_btn", "Удалить");
+        ru.put("font_sec_apply", "ПРИМЕНЕНИЕ И ПЕРЕЗАПУСК");
+        ru.put("font_restart_desc", "Для полного применения шрифта ко всем запущенным программам рекомендуется перезапустить SystemUI или сделать быстрый перезапуск интерфейса.");
+        ru.put("font_restart_systemui", "Перезапустить SystemUI");
+        ru.put("font_success_applied", "Шрифт успешно установлен и скопирован!");
+        ru.put("font_invalid_file", "Не удалось загрузить файл шрифта. Проверьте формат .ttf или .otf.");
+
+        // NeCustomization Module
+        ru.put("mod_customization_title", "NeCustomization");
+        ru.put("mod_customization_desc", "Темы, кастомный фон приложений и оформление системы · BETA");
+        ru.put("customization_title", "NeCustomization");
+        ru.put("customization_subtitle", "Темы, кастомные фоны приложений и оформление OriginOS");
+        ru.put("customization_unstable_title", "⚠️ СТАТУС: BETA");
+        ru.put("customization_unstable_desc", "Модуль кастомизации находится на стадии активной разработки и бета-тестирования.");
+        ru.put("customization_tab_themes", "Темы (NeThemes)");
+        ru.put("customization_tab_app_bg", "Фон приложений");
+
+        ru.put("mod_themes_title", "NeCustomization");
+        ru.put("mod_themes_desc", "Темы, кастомный фон приложений и оформление системы · BETA");
+        ru.put("themes_title", "NeCustomization");
+        ru.put("themes_subtitle", "Управление темами OriginOS и импорт из .itz");
+        ru.put("themes_sec_import", "ИМПОРТ И ПРИМЕНЕНИЕ ТЕМЫ");
+        ru.put("themes_btn_pick", "Выбрать файл темы (.itz / .zip)");
+        ru.put("themes_selected_file", "Выбранный файл");
+        ru.put("themes_none_selected", "Файл не выбран. Нажмите кнопку выше.");
+        ru.put("themes_author", "Автор: %s");
+        ru.put("themes_version", "Версия темы: %s");
+        ru.put("themes_sec_components", "ВЫБОР КОМПОНЕНТОВ ДЛЯ ПРИМЕНЕНИЯ");
+        ru.put("themes_comp_icons", "Иконки рабочего стола (Icons)");
+        ru.put("themes_comp_wallpaper", "Обои рабочего стола (Wallpaper)");
+        ru.put("themes_comp_lockscreen", "Экран блокировки (Lockscreen)");
+        ru.put("themes_comp_system_ui", "Оформление системы и Настроек (System UI & Settings)");
+        ru.put("themes_comp_font", "Системный шрифт темы (Font)");
+        ru.put("themes_btn_apply", "Применить выбранные компоненты");
+        ru.put("themes_applying", "Применение...");
+        ru.put("themes_apply_success", "Тема успешно применена!");
+        ru.put("themes_apply_fail", "Ошибка применения темы: ");
+        ru.put("themes_no_components_selected", "Выберите хотя бы один компонент темы");
+        ru.put("themes_root_required", "Для применения темы требуются root-права!");
+        ru.put("themes_sec_actions", "ДЕЙСТВИЯ И ПЕРЕЗАПУСК");
+        ru.put("themes_btn_reset_all", "Сбросить тему и вернуть стандартную");
+        ru.put("themes_btn_reset_font", "Сбросить только шрифт на стандартный");
+        ru.put("themes_reset_confirm", "Сбросить тему до стандартного состояния?");
+        ru.put("themes_reset_success", "Тема успешно сброшена до стандартной!");
+        ru.put("themes_reset_font_success", "Шрифт успешно сброшен на стандартный!");
+        ru.put("themes_reset_fail", "Ошибка сброса темы: ");
+        ru.put("themes_note", "NeCustomization распаковывает компоненты в системные разделы темы Vivo (/data/bbkcore/theme, /data/bbkcore/unlock, /data/fonts), выставляет права 777 и обновляет интерфейс.");
+
+        ru.put("themes_history_title", "ИСТОРИЯ ТЕМ");
+        ru.put("themes_history_empty", "Установленные темы будут сохраняться здесь для быстрого повторного применения.");
+        ru.put("themes_history_delete_confirm", "Удалить тему \"%s\" из истории?");
+        ru.put("themes_history_delete_btn", "Удалить");
+        ru.put("themes_dialog_title", "Применение темы");
+        ru.put("themes_dialog_btn_apply", "Применить");
+        ru.put("themes_dialog_btn_cancel", "Отмена");
+
+        ru.put("app_bg_title", "Кастомный фон приложений");
+        ru.put("app_bg_desc", "Установка любого фото на фон Настроек и системных приложений с портретным кадрированием");
+        ru.put("app_bg_sec_preview", "ПРЕДПРОСМОТР И КАДРИРОВАНИЕ (ПОРТРЕТ)");
+        ru.put("app_bg_btn_pick", "Выбрать фото из галереи");
+        ru.put("app_bg_btn_rotate", "Повернуть");
+        ru.put("app_bg_label_zoom", "Масштаб (Zoom)");
+        ru.put("app_bg_label_x", "Смещение по горизонтали (X)");
+        ru.put("app_bg_label_y", "Смещение по вертикали (Y)");
+        ru.put("app_bg_sec_targets", "ЦЕЛЕВЫЕ ПРИЛОЖЕНИЯ");
+        ru.put("app_bg_target_settings", "Настройки (com.android.settings)");
+        ru.put("app_bg_target_contacts", "Телефон, Контакты и Циферблат");
+        ru.put("app_bg_target_mms", "Сообщения (SMS/MMS)");
+        ru.put("app_bg_target_system", "Общий системный фон (vigour_window_bg)");
+        ru.put("app_bg_btn_apply", "Применить фон приложений");
+        ru.put("app_bg_btn_reset", "Сбросить фон приложений");
+        ru.put("app_bg_applying", "Применение фона приложений...");
+        ru.put("app_bg_toast_applied", "Фон приложений успешно применён!");
+        ru.put("app_bg_toast_reset", "Фон приложений сброшен!");
+        ru.put("app_bg_no_image", "Сначала выберите изображение!");
+
+        sTranslations.put(LANG_RU, ru);
+    }
+
+    // 2. ENGLISH DICTIONARY (АНГЛИЙСКИЙ ЯЗЫК)
+    private static void initEnglish() {
+        Map<String, String> en = new HashMap<>();
+
+        // Navigation, Headers & Core Status
+        en.put("app_name", "NeOrigin");
+        en.put("app_subtitle", "OriginOS 6 Suite");
+        en.put("nav_home", "Home");
+        en.put("nav_modules", "Modules");
+        en.put("nav_settings", "Settings");
+        en.put("nav_about", "About");
+        en.put("nav_island", "Dynamic Island");
+        en.put("nav_power", "PowerMenu++");
+        en.put("nav_center", "CenterMenu++");
+        en.put("nav_banner", "AboutBanner++");
+        en.put("nav_actions", "Root Actions");
+        en.put("nav_google", "Google Search");
+        en.put("author_label", "Author: TG - NeFaniZzz");
+        en.put("author_name", "TG - NeFaniZzz");
+
+        // Google Search Module (Circle to Search & Gemini Assistant)
+        en.put("mod_google_title", "Google Search");
+        en.put("mod_google_desc", "Circle to Search & Gemini / Assistant invocation");
+        en.put("google_title", "Google Search");
+        en.put("google_subtitle", "Circle to Search & Gemini digital assistant");
+        en.put("google_sec_cts", "CIRCLE TO SEARCH (CTS)");
+        en.put("google_cts_master", "Circle to Search (CTS)");
+        en.put("google_cts_master_desc", "Enables Contextual Search framework service for Google CTS on any screen");
+        en.put("google_cts_home", "Hold Home button");
+        en.put("google_cts_home_desc", "Launch Circle to Search by long-pressing 3-button navigation Home key");
+        en.put("google_cts_gesture", "Hold bottom gesture bar");
+        en.put("google_cts_gesture_desc", "Launch Circle to Search by holding the center of bottom gesture bar");
+        en.put("google_sec_assistant", "POWER BUTTON & ASSISTANT");
+        en.put("google_power_assistant", "Google Assistant / Gemini instead of Jovi");
+        en.put("google_power_assistant_desc", "Holding Power for 0.5s opens Gemini / Google Assistant instead of Jovi Voice");
+        en.put("google_sec_actions", "ACTIONS & TEST");
+        en.put("google_btn_launch_cts", "Launch Circle to Search");
+        en.put("google_sec_info", "REQUIREMENTS & SETUP");
+        en.put("google_info_text", "• Requires Google App installed.\n• In Android Settings, select Google or Gemini as the default digital assistant.\n• In LSPosed manager, ensure the following are checked in Module Scope:\n  1. System Framework (android)\n  2. System UI (com.android.systemui)\n  3. UpSlide (com.vivo.upslide)\n  4. Google App (com.google.android.googlequicksearchbox)\n• After enabling in LSPosed, perform a Soft Reboot.");
+        en.put("cts_tile_label", "Circle to Search");
+        en.put("cts_tile_subtitle", "Screen Search");
+
+        // Status Cards (Home Screen)
+        en.put("core_active", "Active • v%s");
+        en.put("core_active_caps", "ACTIVE • v%s");
+        en.put("core_pending", "Inactive in LSPosed");
+        en.put("core_pending_caps", "INACTIVE IN LSPOSED");
+        en.put("core_not_installed", "Inactive");
+        en.put("core_not_installed_caps", "INACTIVE");
+        en.put("core_activate_prompt", "Activate NeOrigin in LSPosed to access this module");
+        en.put("status_offline_title", "Module Inactive");
+        en.put("status_offline_sub", "LSPosed activation required");
+        en.put("status_offline_desc", "The module is not active in LSPosed. Please activate NeOrigin in LSPosed manager and restart SystemUI.");
+        en.put("status_pending_title", "NeOrigin (v%s)");
+        en.put("status_pending_sub", "Awaiting LSPosed activation");
+        en.put("status_pending_desc", "Enable NeOrigin in LSPosed manager and restart SystemUI (or perform a soft reboot).");
+        en.put("status_step1", "Open LSPosed Manager");
+        en.put("status_step2", "Enable NeOrigin (ensure System UI is checked)");
+        en.put("status_step3", "Restart SystemUI");
+        en.put("status_step1_pending", "Open LSPosed Manager");
+        en.put("status_step2_pending", "Enable 'NeOrigin' (check System UI)");
+        en.put("status_step3_pending", "Restart SystemUI");
+        en.put("link_about", "About  ›");
+        en.put("status_online_title", "NeOrigin");
+        en.put("status_online_sub", "Module active");
+
+        // Home & Modules Section Headers
+        en.put("section_available_modules", "AVAILABLE MODULES");
+        en.put("section_active_tweaks", "ACTIVE TWEAKS");
+        en.put("section_modules", "MODULES");
+
+        // Module Cards Descriptions
+        en.put("mod_island_title", "Dynamic Island");
+        en.put("mod_island_desc", "Adds third-party players & live activities to island");
+        en.put("mod_power_title", "PowerMenu++");
+        en.put("mod_power_desc", "Customizes power menu and adds 4th fast reboot slider");
+        en.put("mod_power_active", "4th slider active");
+        en.put("mod_center_title", "CenterMenu++");
+        en.put("mod_center_desc", "Control center, 144 Hz quick tile & touch response");
+        en.put("mod_banner_title", "About Phone");
+        en.put("mod_banner_desc", "Custom banner & hardware specs in About Phone");
+        en.put("mod_actions_title", "Root Actions");
+        en.put("mod_actions_desc", "Quick actions & process restarts");
+
+        // Common Buttons & Actions
+        en.put("btn_restart_systemui", "Restart SystemUI");
+        en.put("btn_back", "Back");
+        en.put("btn_apply", "Apply");
+        en.put("btn_save", "Save");
+        en.put("btn_cancel", "Cancel");
+        en.put("btn_reset", "Reset");
+        en.put("status_enabled", "Enabled");
+        en.put("status_disabled", "Disabled");
+        en.put("status_all_players", "All Players");
+        en.put("status_selective", "Selective");
+        en.put("effect_label", "Effect: %s");
+
+        // Settings Screen
+        en.put("settings_title", "Settings");
+        en.put("settings_theme_section", "APPEARANCE & THEME");
+        en.put("theme_dark", "Dark Theme (Pure Black)");
+        en.put("theme_light", "Light Theme (White)");
+        en.put("theme_system", "System Default");
+        en.put("settings_lang_section", "INTERFACE LANGUAGE");
+        en.put("lang_ru", "Russian (Русский)");
+        en.put("lang_en", "English");
+        en.put("lang_vi", "Vietnamese (Tiếng Việt)");
+        en.put("settings_system_section", "SYSTEM INFORMATION");
+        en.put("settings_backup_section", "BACKUP & RESTORE");
+        en.put("backup_export_title", "Export settings");
+        en.put("backup_export_desc", "Save all NeOrigin settings to a .json file");
+        en.put("backup_import_title", "Import settings");
+        en.put("backup_import_desc", "Restore settings from a .json file");
+        en.put("backup_export_ok", "Settings exported");
+        en.put("backup_export_fail", "Export failed:");
+        en.put("backup_import_ok", "Settings imported");
+        en.put("backup_import_fail", "Import failed:");
+        en.put("settings_core_title", "About NeOrigin");
+        en.put("settings_about_title", "About NeOrigin");
+
+        // Dynamic Island Hub
+        en.put("island_title", "Dynamic Island");
+        en.put("island_subtitle", "OriginOS Dynamic Island Manager");
+        en.put("island_sec_media", "MEDIA & DOWNLOADS");
+        en.put("island_sec_live", "LIVE ACTIVITIES & TIME");
+        en.put("island_sec_system", "SYSTEM & HARDWARE");
+
+        en.put("island_cat_downloads", "Downloads");
+        en.put("island_cat_downloads_sub", "Browsers, Google Play & download managers");
+        en.put("island_cat_ring", "Progress Ring Customization");
+        en.put("island_cat_ring_sub", "Ring styles, thickness & glow effects");
+        en.put("island_cat_edge_glow", "Border Edge Glow");
+        en.put("island_cat_edge_glow_sub", "Outer island contour glow & expansion effects");
+        en.put("island_cat_music", "Music & Players");
+        en.put("island_cat_music_sub", "Album art, beat equalizer & controls");
+        en.put("island_cat_timers", "Timers & Stopwatch");
+        en.put("island_cat_timers_sub", "Live countdown from Google & Vivo Clock");
+        en.put("island_cat_calls", "Phone & VoIP Calls");
+        en.put("island_cat_calls_sub", "Telegram, WhatsApp & dialer status");
+        en.put("island_cat_taxi", "Taxi & Food Delivery");
+        en.put("island_cat_taxi_sub", "Yandex Go, Uber, Food Delivery, Samokat");
+        en.put("island_cat_bluetooth", "Bluetooth & Earphones");
+        en.put("island_cat_bluetooth_sub", "TWS battery status popup on connect");
+        en.put("island_cat_flashlight", "Flashlight");
+        en.put("island_cat_flashlight_sub", "Active indicator with 1-tap toggle off");
+        en.put("island_cat_charging", "Charging & Battery");
+        en.put("island_cat_charging_sub", "FlashCharge status & battery percentage");
+        en.put("island_cat_sms", "SMS Verification Codes (OTP / 2FA)");
+        en.put("island_cat_sms_sub", "Quick 1-tap clipboard copy from incoming SMS");
+        en.put("island_lsposed_title", "LSPosed notifications");
+        en.put("island_lsposed_sub", "Show island when a module is installed/updated");
+        en.put("island_privacy_title", "Privacy indicator");
+        en.put("island_privacy_sub", "Island when the microphone or camera is in use");
+
+        // Dynamic Island: Downloads Subscreen
+        en.put("dl_sec_params", "DOWNLOAD PARAMETERS");
+        en.put("dl_enable_title", "Download Island Indicator");
+        en.put("dl_enable_desc", "Display progress ring in Dynamic Island for active downloads");
+        en.put("dl_all_title", "Track All Applications");
+        en.put("dl_all_desc", "Show island for any application reporting download percentage");
+        en.put("dl_sec_apps", "POPULAR BROWSERS & DOWNLOAD APPS");
+        en.put("dl_custom_title", "CUSTOM PACKAGE NAMES");
+        en.put("dl_custom_hint", "com.example.downloader");
+        en.put("dl_add_btn", "Add Package");
+        en.put("dl_pkg_added", "Package %s added");
+
+        // Dynamic Island: Ring Style Subscreen
+        en.put("ring_sec_style", "PROGRESS RING STYLE");
+        en.put("ring_style_default", "Default (Electric Blue)");
+        en.put("ring_style_rainbow", "Rainbow Sweep (Rotating Spectrum)");
+        en.put("ring_style_comet", "Chasing Comet (White Head & Trail)");
+        en.put("ring_style_neon", "Neon Cyberpunk (Cyan & Magenta)");
+        en.put("ring_style_pulse", "Pulse Glow (Breathing Aura)");
+        en.put("ring_style_default_desc", "Solid app accent color");
+        en.put("ring_style_rainbow_desc", "Smooth dynamic 360° rainbow spectrum");
+        en.put("ring_style_comet_desc", "Bright comet head chasing around the circle");
+        en.put("ring_style_neon_desc", "Vibrant Cyan & Magenta glow");
+        en.put("ring_style_pulse_desc", "Soft breathing pulse animation");
+        en.put("ring_sec_thick", "RING THICKNESS");
+        en.put("ring_thick_normal", "Normal (7 dp)");
+        en.put("ring_thick_thin", "Thin (4.5 dp)");
+        en.put("ring_thick_thick", "Bold (10 dp)");
+        en.put("ring_thick_thin_desc", "4.5 dp — neat thin outline");
+        en.put("ring_thick_normal_desc", "7.0 dp — standard OriginOS thickness");
+        en.put("ring_thick_thick_desc", "10.0 dp — prominent bold contour");
+
+        // Dynamic Island: Edge Glow Subscreen
+        en.put("edge_sec_style", "BORDER EDGE GLOW STYLE");
+        en.put("edge_style_off", "Disabled (Clean Border)");
+        en.put("edge_style_rainbow", "Rainbow Sweep (Prism Spectrum)");
+        en.put("edge_style_comet", "Chasing Comet (Light Pulse)");
+        en.put("edge_style_neon", "Neon Cyberpunk (Cyan & Pink Glow)");
+        en.put("edge_style_pulse", "Pulse Aura (Breathing Soft Light)");
+        en.put("edge_style_aurora", "Golden Aurora (Emerald & Amber Flow)");
+        en.put("edge_style_music", "Music Beat Pulse (Beat Runner)");
+        en.put("edge_style_dual_comets", "Twin Comets (Dual Pulse)");
+        en.put("edge_style_prism_crystal", "Prism Crystal (Diamond Glow)");
+        en.put("edge_style_off_desc", "Stock OriginOS black border without lighting");
+        en.put("edge_style_rainbow_desc", "Smooth dynamic rotating color spectrum");
+        en.put("edge_style_comet_desc", "Bright light beam chasing around capsule contour");
+        en.put("edge_style_neon_desc", "Vibrant Cyan & Magenta cyberpunk lighting");
+        en.put("edge_style_pulse_desc", "Soft breathing pulsing aura");
+        en.put("edge_style_aurora_desc", "Emerald and golden flowing light");
+        en.put("edge_style_music_desc", "Running impulse chasing along edge synced with music color and beat");
+        en.put("edge_style_dual_comets_desc", "Two opposing Cyan & Magenta comets orbiting along edge");
+        en.put("edge_style_prism_crystal_desc", "Pure prismatic crystal diamond edge sweep");
+        en.put("edge_sec_width", "EDGE GLOW WIDTH");
+        en.put("edge_width_normal", "Standard (~3.5 dp)");
+        en.put("edge_width_thin", "Subtle Line (~2 dp)");
+        en.put("edge_width_bold", "Bold Contour (~5.5 dp)");
+        en.put("edge_width_thin_desc", "Delicate subtle glow outline");
+        en.put("edge_width_normal_desc", "Balanced border glow thickness");
+        en.put("edge_width_bold_desc", "Prominent and wide edge glow contour");
+        en.put("edge_sec_options", "EXPANSION BEHAVIOR");
+        en.put("edge_opt_persist", "Persist glow when island is expanded");
+        en.put("edge_opt_persist_desc", "Borders keep glowing when tapping island to expand into a card");
+
+        // Dynamic Island Hub: Spot Glow
+        en.put("island_cat_spot_glow", "Dynamic Island Aura");
+        en.put("island_cat_spot_glow_sub", "Soft floating light spots inside island");
+
+        // Dynamic Island: Spot Glow Subscreen
+        en.put("spot_sec_style", "LIGHT SPOT STYLE");
+        en.put("spot_style_off", "Disabled");
+        en.put("spot_style_off_desc", "Standard look without light spots");
+        en.put("spot_style_aurora", "Northern Lights (Aurora)");
+        en.put("spot_style_aurora_desc", "Subtle emerald and violet spots drifting gently");
+        en.put("spot_style_sunset", "Sunset Haze (Sunset Aura)");
+        en.put("spot_style_sunset_desc", "Warm peach and rose light drifting in island corner");
+        en.put("spot_style_nebula", "Deep Space (Deep Nebula)");
+        en.put("spot_style_nebula_desc", "Gentle aquamarine and deep indigo filling small corner");
+        en.put("spot_style_opal", "Moonlight Opal");
+        en.put("spot_style_opal_desc", "Delicate lunar silver and lavender glow");
+        en.put("spot_style_music", "Dynamic Album Glow");
+        en.put("spot_style_music_desc", "Ambient glow tinted to match current album cover");
+        en.put("spot_style_prism", "Prism Mist");
+        en.put("spot_style_prism_desc", "Soft spectral highlights slowly flowing across island");
+        en.put("spot_style_liquid_wave", "Neon Liquid Wave");
+        en.put("spot_style_liquid_wave_desc", "Fluid multi-harmonic neon waves with glowing crest");
+        en.put("spot_style_music_wave", "Dynamic Music Wave");
+        en.put("spot_style_music_wave_desc", "Fluid wave adapting dynamically to current music color");
+        en.put("spot_style_stardust", "Cosmic Stardust (Fireflies)");
+        en.put("spot_style_stardust_desc", "Floating twinkling micro-orbs with smooth orbital drift");
+        en.put("spot_style_laser_beam", "Cyber Laser Beam");
+        en.put("spot_style_laser_beam_desc", "Sci-fi horizontal laser beam with scanning flare");
+        en.put("spot_style_aurora_curtains", "Aurora Curtains");
+        en.put("spot_style_aurora_curtains_desc", "Vertical undulating ribbons of northern lights");
+        en.put("spot_style_holo_prism", "Holographic Prism");
+        en.put("spot_style_holo_prism_desc", "Angled liquid rainbow metallic sheen and gleam");
+        en.put("spot_style_solar_flare", "Solar Plasma (Solar Flare)");
+        en.put("spot_style_solar_flare_desc", "Rising plumes of warm solar plasma bouncing to beat");
+
+        en.put("spot_sec_size", "SPOT SIZE & COVERAGE");
+        en.put("spot_size_compact", "Compact Spot (~30%)");
+        en.put("spot_size_compact_desc", "Covers only a small subtle piece of the island");
+        en.put("spot_size_medium", "Balanced Spot (~42%)");
+        en.put("spot_size_medium_desc", "Gentle spot floating in island corner");
+        en.put("spot_size_wide", "Wide Aura (~55%)");
+        en.put("spot_size_wide_desc", "Smooth diffuse illumination across half of island");
+
+        en.put("spot_sec_conditions", "DISPLAY CONDITIONS");
+        en.put("spot_only_music", "Only during music playback");
+        en.put("spot_only_music_desc", "Spots appear only when music plays. If off — active on all island events");
+        en.put("spot_opt_persist", "Persist when expanded");
+        en.put("spot_opt_persist_desc", "Soft aura remains visible when tapping island to open card");
+
+        en.put("spot_sec_alpha", "GLOW OPACITY");
+        en.put("spot_alpha_25", "25% (Soft Mist)");
+        en.put("spot_alpha_25_desc", "Subtle delicate ambient tint");
+        en.put("spot_alpha_50", "50% (Balanced)");
+        en.put("spot_alpha_50_desc", "Smooth balanced illumination");
+        en.put("spot_alpha_75", "75% (Vivid)");
+        en.put("spot_alpha_75_desc", "Standard expressive ambient lighting");
+        en.put("spot_alpha_100", "100% (Solid)");
+        en.put("spot_alpha_100_desc", "Maximum vibrant saturated color");
+        en.put("spot_alpha_slider_desc", "Smooth glow opacity adjustment from 0% to 100%");
+
+        // Dynamic Island: Expanded Background Subscreen
+        en.put("island_cat_expanded_bg", "Expanded Island Background");
+        en.put("island_cat_expanded_bg_sub", "Custom photo & opacity when expanded");
+        en.put("island_bg_title", "Expanded Island Background");
+        en.put("island_bg_subtitle", "Custom background image for expanded island cards");
+        en.put("island_bg_master", "Enable Custom Background");
+        en.put("island_bg_master_desc", "Display photo on the background when island is expanded (music player, cards)");
+        en.put("island_bg_sec_preview", "PREVIEW & IMAGE");
+        en.put("island_bg_btn_pick", "Select Image");
+        en.put("island_bg_btn_reset", "Reset Background");
+        en.put("island_bg_sec_alpha", "IMAGE OPACITY");
+        en.put("island_bg_alpha_label", "Opacity: %d%%");
+        en.put("island_bg_alpha_desc", "Adjusts image visibility over the dark background. Does not obstruct buttons or controls.");
+        en.put("island_bg_toast_saved", "Island background saved");
+        en.put("island_bg_toast_reset", "Island background reset");
+        en.put("island_bg_no_image", "No image selected yet");
+        en.put("island_bg_mock_title", "Origin Track — Now Playing");
+        en.put("island_bg_mock_artist", "Vivo Music Player");
+
+        // Dynamic Island: Music Subscreen
+        en.put("music_sec_params", "MUSIC PARAMETERS");
+        en.put("music_allow_all", "Allow All Music Players");
+        en.put("music_allow_all_desc", "Automatically display any music player in the Dynamic Island");
+        en.put("music_lockscreen", "Show on Lockscreen");
+        en.put("music_lockscreen_desc", "Display music capsule on the lockscreen");
+        en.put("music_sec_players", "POPULAR MEDIA PLAYERS");
+        en.put("music_custom_packages", "CUSTOM MUSIC PACKAGES");
+        en.put("dl_custom_packages", "CUSTOM DOWNLOAD PACKAGES");
+
+        // Dynamic Island: Timers
+        en.put("timers_sec_params", "TIMERS & STOPWATCH");
+        en.put("timers_enable", "Display Timers in Island");
+        en.put("timers_enable_desc", "Show live countdown capsule in the island");
+
+        // Dynamic Island: Bluetooth
+        en.put("bt_sec_params", "BLUETOOTH & EARPHONES");
+        en.put("bt_enable", "Connection Island Capsule");
+        en.put("bt_enable_desc", "Shows animated popup capsule with battery percentage when earphones connect");
+
+        // Dynamic Island: Flashlight
+        en.put("flash_sec_params", "FLASHLIGHT");
+        en.put("flash_enable", "Flashlight Island Indicator");
+        en.put("flash_enable_desc", "Displays active flashlight capsule with 1-tap quick toggle to turn off");
+
+        // Dynamic Island: Charging
+        en.put("charge_sec_params", "CHARGING & BATTERY");
+        en.put("charge_enable", "FlashCharge Island Capsule");
+        en.put("charge_enable_desc", "Animated battery percentage & fast charge status");
+
+        // Dynamic Island: Calls
+        en.put("calls_sec_params", "CALLS & VOIP");
+        en.put("calls_enable", "Active Call Island Capsule");
+        en.put("calls_enable_desc", "Call timer capsule for Telegram, WhatsApp and phone dialer");
+
+        // Dynamic Island: Taxi
+        en.put("taxi_sec_params", "TAXI & FOOD DELIVERY");
+        en.put("taxi_enable", "Trip & Delivery Status");
+        en.put("taxi_enable_desc", "Live order capsule for Yandex Go, Uber, Food Delivery");
+
+        // Dynamic Island: SMS OTP
+        en.put("sms_sec_params", "SMS VERIFICATION CODES");
+        en.put("sms_enable", "1-Tap OTP Code Copy");
+        en.put("sms_enable_desc", "Displays SMS code in the island and copies to clipboard on tap");
+
+        // PowerMenu++ Screen
+        en.put("power_title", "PowerMenu++");
+        en.put("power_subtitle", "Customizes power menu and adds 4th slider");
+        en.put("power_master", "Enabled");
+        en.put("power_master_desc", "Display 4th quick reboot slider in power dialog");
+        en.put("power_sec_params", "APPEARANCE & SETTINGS");
+        en.put("power_spacing", "Symmetric Button Spacing");
+        en.put("power_spacing_desc", "Equal spacing between Soft Reboot, Power Off, and Reboot");
+        en.put("power_slider_below_reboot", "Position: below Reboot button");
+        en.put("power_slider_below_reboot_desc", "Places the Soft Reboot slider below Reboot instead of above Shutdown");
+        en.put("power_longpress", "Long-press on 'Reboot' button");
+        en.put("power_longpress_desc", "Trigger Soft Reboot by long-pressing standard Reboot button");
+        en.put("power_slider_label", "Slider text label:");
+        en.put("power_saved_toast", "Text saved");
+        en.put("power_default_text", "soft reboot");
+        en.put("music_blacklist_packages", "MUSIC PLAYER BLACKLIST");
+        en.put("dl_blacklist_packages", "DOWNLOAD BLACKLIST");
+        en.put("about_version_format", "Version %s");
+        en.put("about_hero_subtitle", "Expand the possibilities of OriginOS 6.");
+
+        // Root Actions Screen
+        en.put("actions_title", "Root Actions");
+        en.put("actions_subtitle", "Quick actions & process restarts");
+        en.put("actions_sec_reboot", "FAST SOFT REBOOT");
+        en.put("actions_reboot_desc", "Restarts Zygote and user space in 5-7 seconds. Preserves Temp Root and immediately updates LSPosed modules.");
+        en.put("actions_reboot_btn", "Execute Soft Reboot");
+        en.put("actions_reboot_confirm_title", "Fast Soft Reboot");
+        en.put("actions_reboot_confirm_msg", "Execute Soft Reboot? Android Runtime and Zygote will restart in seconds.");
+        en.put("actions_sec_systemui", "SYSTEM INTERFACE");
+        en.put("actions_systemui_desc", "Restarts com.android.systemui. Applies changes to quick settings, status bar, and power menu without rebooting.");
+        en.put("actions_systemui_btn", "Restart SystemUI");
+        en.put("actions_systemui_toast", "SystemUI restarted");
+        en.put("actions_sec_music", "MUSIC SERVICE");
+        en.put("actions_music_desc", "Restarts com.vivo.musicwidgetmix to reload island music widgets.");
+        en.put("actions_music_btn", "Restart Music Service");
+        en.put("actions_music_toast", "Music service restarted");
+
+        // CenterMenu++ Screen
+        en.put("cm_title", "CenterMenu++");
+        en.put("cm_subtitle", "Control center, 144 Hz quick tile & touch response");
+        en.put("cm_qs_section", "QUICK SETTINGS (CONTROL CENTER)");
+        en.put("cm_tile_title", "144 Hz Quick Toggle Tile");
+        en.put("cm_tile_desc", "Adds a quick toggle tile to control center. Allows switching 144 Hz on/off in 1-tap via Root without opening the app.");
+        en.put("cm_tile_add_btn", "Add Quick Settings Tile");
+        en.put("cm_tile_added", "Tile successfully added to Control Center!");
+        en.put("cm_tile_exists", "Tile is already in Control Center");
+        en.put("cm_hz_section", "REFRESH RATE MODE");
+        en.put("cm_hz_144", "144 Hz (Extreme Smoothness)");
+        en.put("cm_hz_120", "120 Hz (High Smoothness)");
+        en.put("cm_hz_60", "60 Hz (Power Saving)");
+        en.put("cm_hz_reset", "Default (Reset Interpolation)");
+        en.put("cm_touch_section", "TOUCH SAMPLING RATE (MEMC)");
+        en.put("cm_touch_180", "180 Hz (Recommended for 144 Hz)");
+        en.put("cm_touch_300", "300 Hz (Maximum Gaming Response)");
+        en.put("cm_boost_section", "TOUCH RESPONSE BOOST");
+        en.put("cm_boost_ultra", "Ultra Response (Parameters 1,7,7,7)");
+        en.put("cm_boost_norm", "Standard Response (Parameters 0,3,3,3)");
+        en.put("cm_actions_section", "ACTIONS");
+        en.put("cm_apply_btn", "Apply Settings Now");
+        en.put("cm_reset_btn", "Reset to Factory Defaults");
+        en.put("cm_applied_toast", "CenterMenu settings applied successfully!");
+        en.put("cm_err_root", "Application failed: Root access required");
+        en.put("cm_reset_toast", "Factory defaults restored");
+
+        // About Phone Screen
+        en.put("banner_title", "About Phone");
+        en.put("banner_subtitle", "Custom banner & hardware specs in About Phone");
+        en.put("banner_sec_banner", "ABOUT PHONE BANNER");
+        en.put("banner_btn_pick", "Choose image from gallery");
+        en.put("banner_label_zoom", "Zoom Scaling");
+        en.put("banner_label_x", "Horizontal Offset");
+        en.put("banner_label_y", "Vertical Offset");
+        en.put("banner_sec_specs", "HARDWARE SPECS SPOOFING");
+        en.put("not_working", "NOT WORKING");
+        en.put("banner_label_device", "Device Name (Model)");
+        en.put("banner_hint_orig_device", "Target to replace (e.g. %s)");
+        en.put("banner_hint_new_device", "New device name");
+        en.put("banner_label_cpu", "Processor (SoC)");
+        en.put("banner_hint_orig_cpu", "Target to replace (e.g. Snapdragon 8s Gen 3)");
+        en.put("banner_hint_new_cpu", "New processor name");
+        en.put("banner_label_ram", "RAM Capacity");
+        en.put("banner_hint_orig_ram", "Target to replace (e.g. 12 GB)");
+        en.put("banner_hint_new_ram", "New RAM value (e.g. 16 GB + 16 GB)");
+        en.put("banner_label_storage", "Storage (ROM)");
+        en.put("banner_hint_new_storage", "New storage value (e.g. 512 GB / 1 TB)");
+        en.put("banner_label_battery", "Battery Capacity");
+        en.put("banner_hint_new_battery", "New battery value (e.g. 6500 mAh)");
+        en.put("banner_label_chip", "Graphic Chip / NPU");
+        en.put("banner_hint_new_chip", "New chip name");
+        en.put("banner_sec_actions", "ACTIONS");
+        en.put("banner_btn_save", "Apply Changes");
+        en.put("banner_btn_reset", "Reset Banner & Spoofing");
+        en.put("banner_toast_saved", "Settings applied successfully!");
+        en.put("banner_toast_reset", "Settings reset to defaults");
+
+        // About Screen
+        en.put("about_motto", "Expand the limits of OriginOS 6.");
+        en.put("about_sec_info", "ABOUT APPLICATION");
+        en.put("about_author_label", "Developer");
+        en.put("about_github", "GitHub");
+        en.put("about_telegram", "Telegram");
+        en.put("about_core_status", "LSPosed Status");
+        en.put("about_core_active_val", "Active (v%s)");
+
+        // Tiles
+        en.put("tile_on_toast", "144 Hz activated");
+        en.put("tile_off_toast", "144 Hz disabled");
+        en.put("tile_err_toast", "Failed to apply 144 Hz: check Root");
+        en.put("tile_sub_on", "Enabled");
+        en.put("tile_sub_off", "Disabled");
+
+        // Dynamic Island Additions
+        en.put("dl_percent_outside_title", "Percent Outside Circle");
+        en.put("dl_percent_outside_desc", "Renders download percentage numbers to the left of the circular progress bar");
+        en.put("dl_exit_anim_title", "Collapse into Island Animation");
+        en.put("dl_exit_anim_desc", "Smoothly collapses app window into the download island when returning home");
+        en.put("dl_speed_pill_title", "Speed Companion Capsule");
+        en.put("dl_speed_pill_desc", "Displays live download speed in a companion capsule next to the island");
+        en.put("music_aod_cover", "Track Artwork on Always-On Display");
+        en.put("music_aod_cover_desc", "Displays compact, rounded track album cover on the AOD screen");
+        en.put("music_cover_flip", "3D Track Switch Flip Animation");
+        en.put("music_cover_flip_desc", "3D card flip animation of track artwork when pressing next/prev track in expanded island (RealmeUI / ColorOS)");
+        en.put("spot_sec_speed", "DYNAMICS & PULSE");
+        en.put("spot_speed_smooth", "Smooth Mist");
+        en.put("spot_speed_smooth_desc", "Gentle ambient organic glow without sharp steps");
+        en.put("spot_speed_bouncy", "Bouncy Steam under Beat");
+        en.put("spot_speed_bouncy_desc", "Vapor puffs bounce and pulse vigorously to music beats");
+        en.put("spot_speed_turbo", "Turbo Dynamics");
+        en.put("spot_speed_turbo_desc", "High-speed energetic beat response");
+
+        // System Font Module
+        en.put("mod_font_title", "System Font");
+        en.put("mod_font_desc", "Replace system-wide font with custom TTF/OTF and history · UNSTABLE");
+        en.put("mod_shade_title", "Control Center Blur");
+        en.put("mod_shade_desc", "Adjust the blur radius of the shade & Control Center · UNSTABLE");
+        en.put("shade_title", "Control Center Blur");
+        en.put("shade_subtitle", "Clean radius control, no liquid-glass artifacts");
+        en.put("shade_sec_general", "BLUR SETTINGS");
+        en.put("shade_enable_title", "Enable shade / CC blur");
+        en.put("shade_enable_desc", "Applies a radius scale to the shade and Control Center background");
+        en.put("shade_radius_title", "Blur radius");
+        en.put("shade_radius_desc", "100% = stock, higher = stronger blur");
+        en.put("shade_note", "Standalone module: only the shade / Control Center blur radius changes. It does not enable the experimental Liquid Glass, so active tile colors and blur no longer break when toggling functions.");
+        en.put("shade_unstable_title", "⚠️ STATUS: UNSTABLE");
+        en.put("shade_unstable_desc", "The blur can also affect the volume UI and other system panels that share the shade surface. Use at your own risk.");
+        en.put("mod_clock_title", "Clock with seconds");
+        en.put("mod_clock_desc", "Show seconds in the status bar (23:50:23)");
+        en.put("clock_title", "Clock with seconds");
+        en.put("clock_subtitle", "Seconds in the status bar clock");
+        en.put("clock_sec_general", "SETTINGS");
+        en.put("clock_seconds_title", "Show seconds");
+        en.put("clock_seconds_desc", "HH:mm:ss time format in the status bar");
+        en.put("clock_note", "The status bar clock will refresh every second. 12/24h format follows your system setting.");
+        en.put("nav_font", "System Font");
+        en.put("font_title", "System Font");
+        en.put("font_subtitle", "Replace the font across the whole system");
+        en.put("font_unstable_title", "⚠️ STATUS: UNSTABLE");
+        en.put("font_unstable_desc", "Experimental feature. On OriginOS 6 the font currently applies only to some apps (often just Settings). Apps that ship their own bundled fonts (Telegram, games, browsers) can't be changed this way.");
+        en.put("font_sec_general", "GENERAL SETTINGS");
+        en.put("font_enable_title", "Enable Custom System Font");
+        en.put("font_enable_desc", "Applies selected font across all applications and SystemUI");
+        en.put("font_current_label", "CURRENT FONT");
+        en.put("font_none_selected", "Default system font");
+        en.put("font_btn_pick", "Select Font File (.ttf / .otf)");
+        en.put("font_sec_preview", "FONT PREVIEW");
+        en.put("font_preview_sample_ru", "Съешь же ещё этих мягких французских булок, да выпей чаю. 1234567890");
+        en.put("font_preview_sample_en", "The quick brown fox jumps over the lazy dog. 1234567890");
+        en.put("font_preview_regular", "Regular 400");
+        en.put("font_preview_medium", "Medium 500");
+        en.put("font_preview_bold", "Bold 700");
+        en.put("font_sec_history", "FONT HISTORY");
+        en.put("font_history_empty", "History is empty. Choose a font file above.");
+        en.put("font_apply_btn", "Apply");
+        en.put("font_delete_btn", "Delete");
+        en.put("font_sec_apply", "APPLICATION & RESTART");
+        en.put("font_restart_desc", "To fully apply the font to currently running apps, restarting SystemUI or performing a quick reload is recommended.");
+        en.put("font_restart_systemui", "Restart SystemUI");
+        en.put("font_success_applied", "Font applied and exported successfully!");
+        en.put("font_invalid_file", "Failed to load font file. Please check if it is a valid .ttf or .otf.");
+
+        // NeCustomization Module
+        en.put("mod_customization_title", "NeCustomization");
+        en.put("mod_customization_desc", "Themes, custom app backgrounds, and UI tweaks · BETA");
+        en.put("customization_title", "NeCustomization");
+        en.put("customization_subtitle", "Themes, custom app backgrounds, and OriginOS styling");
+        en.put("customization_unstable_title", "⚠️ STATUS: BETA");
+        en.put("customization_unstable_desc", "The customization module is currently in active development and beta testing.");
+        en.put("customization_tab_themes", "Themes (NeThemes)");
+        en.put("customization_tab_app_bg", "App Background");
+
+        en.put("mod_themes_title", "NeCustomization");
+        en.put("mod_themes_desc", "Themes, custom app backgrounds, and UI tweaks · BETA");
+        en.put("themes_title", "NeCustomization");
+        en.put("themes_subtitle", "Manage OriginOS themes and import from .itz");
+        en.put("themes_sec_import", "THEME IMPORT & APPLY");
+        en.put("themes_btn_pick", "Select Theme File (.itz / .zip)");
+        en.put("themes_selected_file", "Selected file");
+        en.put("themes_none_selected", "No file selected. Tap the button above.");
+        en.put("themes_author", "Author: %s");
+        en.put("themes_version", "Version: %s");
+        en.put("themes_sec_components", "SELECT COMPONENTS TO APPLY");
+        en.put("themes_comp_icons", "Desktop Icons");
+        en.put("themes_comp_wallpaper", "Desktop Wallpaper");
+        en.put("themes_comp_lockscreen", "Lockscreen");
+        en.put("themes_comp_system_ui", "System UI & Settings Theme");
+        en.put("themes_comp_font", "Theme Font");
+        en.put("themes_btn_apply", "Apply Selected Components");
+        en.put("themes_applying", "Applying...");
+        en.put("themes_apply_success", "Theme applied successfully!");
+        en.put("themes_apply_fail", "Failed to apply theme: ");
+        en.put("themes_no_components_selected", "Please select at least one component");
+        en.put("themes_root_required", "Root permissions are required to apply themes!");
+        en.put("themes_sec_actions", "ACTIONS & RELOAD");
+        en.put("themes_restart_launcher", "Restart Launcher");
+        en.put("themes_btn_reset_all", "Reset Theme to System Default");
+        en.put("themes_btn_reset_font", "Reset Font to System Default");
+        en.put("themes_reset_confirm", "Reset theme to system default?");
+        en.put("themes_reset_success", "Theme reset to default successfully!");
+        en.put("themes_reset_font_success", "Font reset to default successfully!");
+        en.put("themes_reset_fail", "Failed to reset theme: ");
+        en.put("themes_note", "NeCustomization unpacks components into Vivo system directories (/data/bbkcore/theme, /data/bbkcore/unlock, /data/fonts), sets permissions to 777, and refreshes the UI.");
+
+        en.put("themes_history_title", "THEME HISTORY");
+        en.put("themes_history_empty", "Installed themes will appear here for fast re-application.");
+        en.put("themes_history_delete_confirm", "Delete theme \"%s\" from history?");
+        en.put("themes_history_delete_btn", "Delete");
+        en.put("themes_dialog_title", "Apply Theme");
+        en.put("themes_dialog_btn_apply", "Apply");
+        en.put("themes_dialog_btn_cancel", "Cancel");
+
+        en.put("app_bg_title", "Custom App Background");
+        en.put("app_bg_desc", "Set any portrait photo as background for Settings and system apps");
+        en.put("app_bg_sec_preview", "PREVIEW & CROP (PORTRAIT)");
+        en.put("app_bg_btn_pick", "Pick Photo from Gallery");
+        en.put("app_bg_btn_rotate", "Rotate");
+        en.put("app_bg_label_zoom", "Zoom");
+        en.put("app_bg_label_x", "Horizontal Offset (X)");
+        en.put("app_bg_label_y", "Vertical Offset (Y)");
+        en.put("app_bg_sec_targets", "TARGET APPS");
+        en.put("app_bg_target_settings", "Settings (com.android.settings)");
+        en.put("app_bg_target_contacts", "Phone, Contacts & Dialpad");
+        en.put("app_bg_target_mms", "Messages (SMS/MMS)");
+        en.put("app_bg_target_system", "Global System Windows");
+        en.put("app_bg_btn_apply", "Apply App Background");
+        en.put("app_bg_btn_reset", "Reset App Background");
+        en.put("app_bg_applying", "Applying app background...");
+        en.put("app_bg_toast_applied", "App background applied successfully!");
+        en.put("app_bg_toast_reset", "App background reset!");
+        en.put("app_bg_no_image", "Please select an image first!");
+
+        sTranslations.put(LANG_EN, en);
+    }
+    // 3. VIETNAMESE DICTIONARY (TIẾNG VIỆT)
+    private static void initVietnamese() {
+        Map<String, String> vi = new HashMap<>();
+
+        vi.put("app_name", "NeOrigin");
+        vi.put("app_subtitle", "Bộ công cụ OriginOS 6");
+        vi.put("nav_home", "Trang chủ");
+        vi.put("nav_modules", "Mô-đun");
+        vi.put("nav_settings", "Cài đặt");
+        vi.put("nav_about", "Giới thiệu");
+        vi.put("nav_island", "Dynamic Island");
+        vi.put("nav_power", "PowerMenu++");
+        vi.put("nav_center", "CenterMenu++");
+        vi.put("nav_banner", "AboutBanner++");
+        vi.put("nav_actions", "Thao tác Root");
+        vi.put("nav_google", "Google Search");
+        vi.put("nav_font", "Phông chữ hệ thống");
+        vi.put("author_label", "Tác giả: TG - NeFaniZzz");
+        vi.put("author_name", "TG - NeFaniZzz");
+        vi.put("mod_google_title", "Google Search");
+        vi.put("mod_google_desc", "Circle to Search và kích hoạt Gemini / Assistant");
+        vi.put("google_title", "Google Search");
+        vi.put("google_subtitle", "Circle to Search & Trợ lý ảo Gemini");
+        vi.put("google_sec_cts", "KHOANH TRÒN ĐỂ TÌM KIẾM (CIRCLE TO SEARCH)");
+        vi.put("google_cts_master", "Circle to Search (CTS)");
+        vi.put("google_cts_master_desc", "Kích hoạt dịch vụ hệ thống Contextual Search để gọi Google CTS trên mọi màn hình");
+        vi.put("google_cts_home", "Nhấn giữ nút Trang chính");
+        vi.put("google_cts_home_desc", "Khởi chạy Circle to Search bằng cách nhấn giữ nút Home trong điều hướng 3 nút");
+        vi.put("google_cts_gesture", "Nhấn giữ thanh cử chỉ");
+        vi.put("google_cts_gesture_desc", "Khởi chạy Circle to Search bằng cách nhấn giữ giữa thanh điều hướng cử chỉ dưới cùng");
+        vi.put("google_sec_assistant", "NÚT NGUỒN (POWER BUTTON)");
+        vi.put("google_power_assistant", "Google Assistant / Gemini thay cho Jovi");
+        vi.put("google_power_assistant_desc", "Nhấn giữ nút nguồn 0.5 giây để mở Gemini / Google Assistant thay vì Jovi Voice");
+        vi.put("google_sec_actions", "THAO TÁC & THỬ NGHIỆM");
+        vi.put("google_btn_launch_cts", "Khởi chạy Circle to Search");
+        vi.put("google_sec_info", "YÊU CẦU & CÀI ĐẶT");
+        vi.put("google_info_text", "• Yêu cầu đã cài đặt ứng dụng Google (Google App).\n• Trong cài đặt hệ thống, chọn Google hoặc Gemini làm ứng dụng trợ lý kỹ thuật số mặc định.\n• Trong LSPosed, ở mục Phạm vi (Scope) của mô-đun, hãy tích chọn:\n  1. Khung hệ thống (android)\n  2. System UI (com.android.systemui)\n  3. UpSlide (com.vivo.upslide)\n  4. Ứng dụng Google (com.google.android.googlequicksearchbox)\n• Sau khi bật lần đầu, hãy thực hiện Khởi động lại nhanh (Soft Reboot).");
+        vi.put("cts_tile_label", "Circle to Search");
+        vi.put("cts_tile_subtitle", "Tìm kiếm trên màn hình");
+        vi.put("core_active", "Đang hoạt động • v%s");
+        vi.put("core_active_caps", "ĐANG HOẠT ĐỘNG • v%s");
+        vi.put("core_pending", "Chưa kích hoạt trong LSPosed");
+        vi.put("core_pending_caps", "CHƯA KÍCH HOẠT TRONG LSPOSED");
+        vi.put("core_not_installed", "Chưa kích hoạt");
+        vi.put("core_not_installed_caps", "CHƯA KÍCH HOẠT");
+        vi.put("core_activate_prompt", "Kích hoạt mô-đun NeOrigin trong LSPosed");
+        vi.put("status_offline_title", "Mô-đun chưa kích hoạt");
+        vi.put("status_offline_sub", "Yêu cầu kích hoạt trong LSPosed");
+        vi.put("status_offline_desc", "Mô-đun chưa được kích hoạt trong LSPosed. Bật NeOrigin trong trình quản lý LSPosed và khởi động lại SystemUI.");
+        vi.put("status_pending_title", "NeOrigin (v%s)");
+        vi.put("status_pending_sub", "Đang chờ kích hoạt trong LSPosed");
+        vi.put("status_pending_desc", "Bật NeOrigin trong trình quản lý LSPosed và khởi động lại SystemUI (hoặc thực hiện khởi động lại nhanh).");
+        vi.put("status_step1", "Mở Trình quản lý LSPosed");
+        vi.put("status_step2", "Bật mô-đun NeOrigin (chọn System UI)");
+        vi.put("status_step3", "Khởi động lại SystemUI");
+        vi.put("status_step1_pending", "Mở Trình quản lý LSPosed");
+        vi.put("status_step2_pending", "Bật «NeOrigin» (chọn System UI)");
+        vi.put("status_step3_pending", "Khởi động lại SystemUI");
+        vi.put("link_about", "Giới thiệu  ›");
+        vi.put("status_online_title", "NeOrigin");
+        vi.put("status_online_sub", "Mô-đun đang hoạt động");
+        vi.put("status_enabled", "Đã bật");
+        vi.put("status_disabled", "Đã tắt");
+        vi.put("status_all_players", "Tất cả trình phát");
+        vi.put("status_selective", "Chọn lọc");
+        vi.put("section_available_modules", "MÔ-ĐUN KHẢ DỤNG");
+        vi.put("section_active_tweaks", "TINH CHỈNH ĐANG HOẠT ĐỘNG");
+        vi.put("section_modules", "MÔ-ĐUN");
+        vi.put("mod_island_title", "Dynamic Island");
+        vi.put("mod_island_desc", "Thêm trình phát nhạc bên thứ 3 và sự kiện vào đảo động");
+        vi.put("mod_power_title", "PowerMenu++");
+        vi.put("mod_power_desc", "Tùy chỉnh menu nguồn và thanh trượt thứ 4");
+        vi.put("mod_power_active", "Thanh trượt thứ 4 đang bật");
+        vi.put("mod_center_title", "CenterMenu++");
+        vi.put("mod_center_desc", "Bảng điều khiển, chuyển đổi 144 Hz và tùy chỉnh cảm ứng");
+        vi.put("mod_banner_title", "AboutBanner++");
+        vi.put("mod_banner_desc", "Banner tùy chỉnh và thông số trong mục «Giới thiệu điện thoại»");
+        vi.put("mod_actions_title", "Thao tác Root");
+        vi.put("mod_actions_desc", "Thao tác nhanh và khởi động lại các tiến trình");
+        vi.put("mod_font_title", "Phông chữ hệ thống");
+        vi.put("mod_font_desc", "Thay thế phông chữ toàn hệ thống bằng TTF/OTF · KHÔNG ỔN ĐỊNH");
+        vi.put("mod_shade_title", "Làm mờ Trung tâm điều khiển");
+        vi.put("mod_shade_desc", "Điều chỉnh bán kính làm mờ bảng thông báo và Trung tâm điều khiển · KHÔNG ỔN ĐỊNH");
+        vi.put("mod_clock_title", "Đồng hồ hiển thị giây");
+        vi.put("mod_clock_desc", "Hiển thị giây trên thanh trạng thái (23:50:23)");
+        vi.put("mod_customization_title", "NeCustomization");
+        vi.put("mod_customization_desc", "Chủ đề, hình nền ứng dụng tùy chỉnh và giao diện hệ thống · BETA");
+        vi.put("mod_themes_title", "NeCustomization");
+        vi.put("mod_themes_desc", "Chủ đề, hình nền ứng dụng tùy chỉnh và giao diện hệ thống · BETA");
+        vi.put("btn_restart_systemui", "Khởi động lại SystemUI");
+        vi.put("btn_back", "Quay lại");
+        vi.put("btn_cancel", "Hủy");
+        vi.put("btn_save", "Lưu");
+        vi.put("btn_apply", "Áp dụng");
+        vi.put("btn_delete", "Xóa");
+        vi.put("btn_reset", "Đặt lại");
+        vi.put("btn_choose", "Chọn");
+        vi.put("not_found", "Không tìm thấy");
+        vi.put("not_working", "KHÔNG HOẠT ĐỘNG");
+        vi.put("effect_label", "Hiệu ứng: %s");
+        vi.put("island_title", "Dynamic Island");
+        vi.put("island_subtitle", "Vivo Atom Island • Trình phát nhạc và sự kiện");
+        vi.put("island_master_switch", "Bật mô-đun Dynamic Island");
+        vi.put("island_master_switch_desc", "Chuyển tiếp nhạc và sự kiện tới SuperX / Atom Island");
+        vi.put("island_sec_events", "SỰ KIỆN HỆ THỐNG VÀO ĐẢO");
+        vi.put("island_sec_music", "TRÌNH PHÁT NHẠC VÀ ĐA PHƯƠNG TIỆN");
+        vi.put("island_allow_all", "Bật cho tất cả trình phát");
+        vi.put("island_allow_all_desc", "Chuyển tiếp bất kỳ ứng dụng nào phát âm thanh vào đảo");
+        vi.put("island_lockscreen", "Hiển thị trên màn hình khóa");
+        vi.put("island_lockscreen_desc", "Cho phép hiển thị viên thuốc đảo trên màn hình khóa AOD và Keyguard");
+        vi.put("island_cover_flip", "Hiệu ứng lật bìa album");
+        vi.put("island_cover_flip_desc", "Hiệu ứng 3D lật bìa album nhạc mượt mà khi đổi bài hát trên đảo động");
+        vi.put("island_sec_apps", "ỨNG DỤNG ĐƯỢC CHỌN");
+        vi.put("island_custom_apps", "Gói ứng dụng tùy chỉnh");
+        vi.put("island_custom_apps_hint", "com.spotify.music, ru.yandex.music...");
+        vi.put("island_sec_appearance", "GIAO DIỆN VÀ TÙY CHỈNH HIỆU ỨNG");
+        vi.put("island_btn_ring", "Hiệu ứng vòng xoay tiến trình");
+        vi.put("island_btn_edge_glow", "Viền sáng phát quang (Edge Glow)");
+        vi.put("island_btn_spot_glow", "Vệt sáng chuyển màu (Ambient Spot Glow)");
+        vi.put("island_btn_expanded_bg", "Hình nền đảo mở rộng");
+        vi.put("island_sec_media", "ĐA PHƯƠNG TIỆN & TẢI XUỐNG");
+        vi.put("island_sec_live", "HOẠT ĐỘNG TRỰC TIẾP & THỜI GIAN");
+        vi.put("island_sec_system", "HỆ THỐNG & PHẦN CỨNG");
+        vi.put("island_cat_downloads", "Tiến trình tải xuống");
+        vi.put("island_cat_downloads_sub", "Trình duyệt, Google Play, trình quản lý tải");
+        vi.put("island_cat_ring", "Tùy biến vòng tiến trình");
+        vi.put("island_cat_ring_sub", "Kiểu vòng xoay, độ dày và ánh sáng phát quang");
+        vi.put("island_cat_edge_glow", "Phát sáng viền ngoài (Edge Glow)");
+        vi.put("island_cat_edge_glow_sub", "Hiệu ứng phát sáng viền đảo và mở rộng");
+        vi.put("island_cat_music", "Âm nhạc & Trình phát");
+        vi.put("island_cat_music_sub", "Bìa album, hiệu ứng sóng nhạc và điều khiển");
+        vi.put("island_cat_timers", "Hẹn giờ & Đồng hồ bấm giờ");
+        vi.put("island_cat_timers_sub", "Đếm ngược trực tiếp từ Google Clock & Đồng hồ Vivo");
+        vi.put("island_cat_calls", "Cuộc gọi thoại & VoIP");
+        vi.put("island_cat_calls_sub", "Trạng thái cuộc gọi Telegram, WhatsApp & trình quay số");
+        vi.put("island_cat_taxi", "Gọi xe & Giao hàng");
+        vi.put("island_cat_taxi_sub", "Trạng thái đơn hàng Grab, Be, ShopeeFood, Baemin");
+        vi.put("island_cat_bluetooth", "Bluetooth & Tai nghe");
+        vi.put("island_cat_bluetooth_sub", "Hiển thị pin tai nghe TWS khi kết nối");
+        vi.put("island_cat_flashlight", "Đèn pin");
+        vi.put("island_cat_flashlight_sub", "Chỉ báo đèn pin hoạt động kèm nút tắt 1 chạm");
+        vi.put("island_cat_charging", "Đang sạc pin");
+        vi.put("island_cat_charging_sub", "Trạng thái sạc FlashCharge & phần trăm pin");
+        vi.put("island_cat_sms", "Mã xác thực SMS (OTP / 2FA)");
+        vi.put("island_cat_sms_sub", "Sao chép nhanh mã OTP từ SMS vào khay nhớ tạm");
+        vi.put("island_lsposed_title", "Thông báo LSPosed");
+        vi.put("island_lsposed_desc", "Bắt thông báo từ trình quản lý LSPosed vào đảo");
+        vi.put("island_lsposed_sub", "Hiển thị thẻ đảo khi cài đặt hoặc cập nhật mô-đun");
+        vi.put("island_privacy_title", "Chỉ báo quyền riêng tư");
+        vi.put("island_privacy_desc", "Viên thuốc thông báo khi ứng dụng truy cập Camera hoặc Micro");
+        vi.put("island_privacy_sub", "Hiển thị đảo khi micro hoặc camera đang được sử dụng");
+        vi.put("aod_music_title", "Bìa nhạc trên AOD & Màn hình khóa");
+        vi.put("aod_music_desc", "Hiển thị bìa album nhạc cỡ lớn trên Always-On Display và Keyguard");
+        vi.put("island_cat_spot_glow", "Vệt sáng chuyển màu (Ambient Spot Glow)");
+        vi.put("island_cat_spot_glow_sub", "Đốm sáng mềm mại lơ lửng bên trong đảo");
+        vi.put("island_cat_expanded_bg", "Hình nền đảo mở rộng");
+        vi.put("island_cat_expanded_bg_sub", "Ảnh tùy chỉnh và độ mờ đục khi đảo mở rộng");
+        vi.put("edge_title", "Viền sáng phát quang (Edge Glow)");
+        vi.put("edge_subtitle", "Ánh sáng phát quang dọc theo viền Dynamic Island");
+        vi.put("edge_sec_style", "KIỂU VIỀN SÁNG");
+        vi.put("edge_style_off", "Tắt");
+        vi.put("edge_style_off_desc", "Không hiển thị viền sáng");
+        vi.put("edge_style_rainbow", "Cầu vồng mượt (Smooth Rainbow)");
+        vi.put("edge_style_rainbow_desc", "Chuyển đổi màu sắc quang phổ mượt mà liên tục");
+        vi.put("edge_style_comet", "Sao chổi quay (Orbiting Comet)");
+        vi.put("edge_style_comet_desc", "Tia sáng sao chổi với vệt đuôi chuyển động quanh viền");
+        vi.put("edge_style_neon", "Nhịp đập Neon tím-hồng (Cyber Neon)");
+        vi.put("edge_style_neon_desc", "Ánh sáng Cyberpunk với sắc thái tím và hồng");
+        vi.put("edge_style_pulse", "Nhịp đập êm dịu (Breathing Pulse)");
+        vi.put("edge_style_pulse_desc", "Hiệu ứng nhịp thở phát sáng êm dịu theo nhịp");
+        vi.put("edge_style_aurora", "Cực quang phương Bắc (Nordic Aurora)");
+        vi.put("edge_style_aurora_desc", "Chuyển sắc mượt mà giữa màu ngọc lam, xanh ngọc và tím");
+        vi.put("edge_style_music", "Đồng bộ bìa nhạc (Album Dynamic Sync)");
+        vi.put("edge_style_music_desc", "Màu sắc viền sáng tự động thích ứng theo bìa album đang phát");
+        vi.put("edge_style_dual_comets", "Sao chổi kép xoay ngược (Dual Comets)");
+        vi.put("edge_style_dual_comets_desc", "Hai vệt sao chổi chuyển động ngược chiều nhau dọc theo đường viền");
+        vi.put("edge_style_prism", "Pha lê lăng kính (Prism Crystal)");
+        vi.put("edge_style_prism_desc", "Ánh sáng lấp lánh như pha lê với các điểm phản chiếu khúc xạ sắc nét");
+        vi.put("edge_style_prism_crystal", "Lăng kính kim cương (Prism Crystal)");
+        vi.put("edge_style_prism_crystal_desc", "Ánh sáng lấp lánh kim cương theo quang phổ lăng kính thuần khiết");
+        vi.put("edge_sec_width", "ĐỘ DÀY ĐƯỜNG VIỀN");
+        vi.put("edge_width_normal", "Tiêu chuẩn (3.5 dp)");
+        vi.put("edge_width_normal_desc", "Độ dày viền sáng cân bằng và hài hòa");
+        vi.put("edge_width_thin", "Thanh mảnh (2 dp)");
+        vi.put("edge_width_thin_desc", "Đường viền sáng thanh lịch, tinh tế");
+        vi.put("edge_width_bold", "Đậm nét (5.5 dp)");
+        vi.put("edge_width_bold_desc", "Đường viền sáng dày dặn, nổi bật");
+        vi.put("edge_sec_options", "TÙY CHỌN BỔ SUNG");
+        vi.put("edge_opt_expanded", "Phát sáng cả khi mở rộng đảo");
+        vi.put("edge_opt_expanded_desc", "Duy trì viền phát sáng khi chạm để phóng to thẻ điều khiển đảo");
+        vi.put("edge_opt_persist", "Duy trì phát sáng khi mở rộng");
+        vi.put("edge_opt_persist_desc", "Viền tiếp tục phát sáng khi đảo được mở rộng thành thẻ lớn");
+        vi.put("spot_title", "Vệt sáng chuyển màu (Ambient Spot Glow)");
+        vi.put("spot_subtitle", "Ánh sáng hào quang mềm mại lan tỏa quanh Dynamic Island");
+        vi.put("spot_sec_style", "HIỆU ỨNG VỆT SÁNG");
+        vi.put("spot_style_off", "Tắt");
+        vi.put("spot_style_off_desc", "Không sử dụng hiệu ứng hào quang");
+        vi.put("spot_style_aurora", "Cực quang huyền ảo (Aurora Glow)");
+        vi.put("spot_style_aurora_desc", "Hào quang ngọc lục bảo và xanh lam mềm mại chuyển động êm dịu");
+        vi.put("spot_style_sunset", "Hoàng hôn nhiệt đới (Sunset Glow)");
+        vi.put("spot_style_sunset_desc", "Sắc thái cam ấm áp, hồng san hô và tím hoàng hôn");
+        vi.put("spot_style_nebula", "Tinh vân vũ trụ (Cosmic Nebula)");
+        vi.put("spot_style_nebula_desc", "Hào quang bí ẩn kết hợp giữa tím đậm, xanh chàm và hồng neon");
+        vi.put("spot_style_opal", "Ngọc mắt mèo Opal (Opal Crystal)");
+        vi.put("spot_style_opal_desc", "Ánh sáng ngọc trai lấp lánh với tông màu pastel nhẹ nhàng");
+        vi.put("spot_style_dynamic_art", "Đồng bộ bìa nhạc (Dynamic Art Glow)");
+        vi.put("spot_style_dynamic_art_desc", "Hào quang tự động lấy mẫu màu sắc chủ đạo từ bìa album đang nghe");
+        vi.put("spot_style_music", "Màu sắc âm nhạc (Dynamic Album Glow)");
+        vi.put("spot_style_music_desc", "Hào quang môi trường đồng điệu với bài hát / album hiện tại");
+        vi.put("spot_style_prism", "Lăng kính quang phổ (Prism Spark)");
+        vi.put("spot_style_prism_desc", "Hào quang cầu vồng chuyển động nhẹ nhàng dọc theo đảo");
+        vi.put("spot_style_liquid_wave", "Sóng nước phát quang (Liquid Wave)");
+        vi.put("spot_style_liquid_wave_desc", "Hiệu ứng gợn sóng lỏng mềm mại màu xanh biển và ngọc lam");
+        vi.put("spot_style_music_wave", "Nhịp điệu âm nhạc (Bouncy Beats)");
+        vi.put("spot_style_music_wave_desc", "Đốm sáng rung động nhịp nhàng theo giai điệu bài hát");
+        vi.put("spot_style_stardust", "Bụi sao lấp lánh (Stardust Pulse)");
+        vi.put("spot_style_stardust_desc", "Các hạt sáng nhỏ li ti tỏa sáng huyền ảo quanh đảo");
+        vi.put("spot_style_laser_beam", "Tia sáng Laser (Laser Aura)");
+        vi.put("spot_style_laser_beam_desc", "Tia quét ánh sáng sắc nét phong cách vị lai");
+        vi.put("spot_style_aurora_curtains", "Màn cực quang (Aurora Curtains)");
+        vi.put("spot_style_aurora_curtains_desc", "Dải cực quang buông lơi tuyệt đẹp lan tỏa từ trên xuống");
+        vi.put("spot_style_holo_prism", "Lăng kính Hologram (Holo Prism)");
+        vi.put("spot_style_holo_prism_desc", "Giao thoa màu sắc Hologram 3D phát quang nổi bật");
+        vi.put("spot_style_solar_flare", "Bão lửa mặt trời (Solar Flare)");
+        vi.put("spot_style_solar_flare_desc", "Hào quang màu vàng cam rực rỡ và ấm áp tỏa ra mãnh liệt");
+        vi.put("spot_sec_size", "KÍCH THƯỚC ĐỐM SÁNG");
+        vi.put("spot_size_compact", "Đốm nhỏ gọn (~30%)");
+        vi.put("spot_size_compact_desc", "Chỉ bao phủ một phần nhỏ tinh tế ở mép đảo");
+        vi.put("spot_size_medium", "Đốm hài hòa (~42%)");
+        vi.put("spot_size_medium_desc", "Đốm sáng nhẹ nhàng trôi nổi ở góc đảo");
+        vi.put("spot_size_wide", "Hào quang rộng (~55%)");
+        vi.put("spot_size_wide_desc", "Ánh sáng khuếch tán mềm mại bao phủ một nửa đảo");
+        vi.put("spot_sec_speed", "TỐC ĐỘ VÀ NHỊP ĐIỆU CHUYỂN ĐỘNG");
+        vi.put("spot_speed_normal", "Êm dịu mượt mà (Smooth Drift)");
+        vi.put("spot_speed_smooth", "Sương mù mượt mà (Smooth Mist)");
+        vi.put("spot_speed_smooth_desc", "Ánh sáng tự nhiên êm dịu, không giật cục");
+        vi.put("spot_speed_bouncy", "Nhịp đập sôi nổi (Bouncy Steam)");
+        vi.put("spot_speed_bouncy_desc", "Các luồng sáng nảy và đập mạnh mẽ theo nhịp bài hát");
+        vi.put("spot_speed_turbo", "Siêu tốc độ (Turbo Beats)");
+        vi.put("spot_speed_turbo_desc", "Hiệu ứng ánh sáng chuyển động nhanh theo tiết tấu sôi động");
+        vi.put("spot_sec_alpha", "ĐỘ ĐẬM CỦA HÀO QUANG (ĐỘ MỜ ĐỤC)");
+        vi.put("spot_alpha_25", "25% (Sương mù nhẹ)");
+        vi.put("spot_alpha_25_desc", "Sắc thái môi trường nhẹ nhàng, thoang thoảng");
+        vi.put("spot_alpha_50", "50% (Cân bằng vừa phải)");
+        vi.put("spot_alpha_50_desc", "Ánh sáng êm dịu, cân đối và trang nhã");
+        vi.put("spot_alpha_75", "75% (Rực rỡ sắc nét)");
+        vi.put("spot_alpha_75_desc", "Ánh sáng môi trường tiêu chuẩn, rõ ràng và biểu cảm");
+        vi.put("spot_alpha_100", "100% (Đậm nhất)");
+        vi.put("spot_alpha_100_desc", "Màu sắc sống động, đậm đặc và rực rỡ nhất");
+        vi.put("spot_alpha_slider_desc", "Điều chỉnh mượt mà độ trong suốt của hào quang từ 0% đến 100%");
+        vi.put("spot_sec_options", "ĐIỀU KIỆN HIỂN THỊ");
+        vi.put("spot_sec_conditions", "ĐIỀU KIỆN HIỂN THỊ");
+        vi.put("spot_opt_only_music", "Chỉ bật khi phát nhạc");
+        vi.put("spot_opt_only_music_desc", "Tự động tắt hào quang khi không có nhạc phát trên đảo");
+        vi.put("spot_only_music", "Chỉ khi đang phát nhạc");
+        vi.put("spot_only_music_desc", "Đốm sáng chỉ xuất hiện khi phát nhạc. Nếu tắt — sáng với mọi sự kiện");
+        vi.put("spot_opt_expanded", "Giữ hào quang khi mở rộng đảo");
+        vi.put("spot_opt_expanded_desc", "Tiếp tục hiển thị hào quang khi nhấn mở rộng thẻ đảo");
+        vi.put("spot_opt_persist", "Duy trì khi mở rộng thành thẻ");
+        vi.put("spot_opt_persist_desc", "Hào quang mềm mại vẫn hoạt động khi mở rộng đảo thành thẻ lớn");
+        vi.put("ring_title", "Vòng tiến trình (Progress Ring)");
+        vi.put("ring_subtitle", "Kiểu dáng và độ dày của vòng tròn tiến trình âm nhạc");
+        vi.put("ring_sec_style", "KIỂU DÁNG VÒNG XOAY");
+        vi.put("ring_style_default", "Mặc định hệ thống");
+        vi.put("ring_style_default_desc", "Vòng tròn màu đặc tiêu chuẩn của OriginOS");
+        vi.put("ring_style_rainbow", "Cầu vồng quang phổ (Rainbow)");
+        vi.put("ring_style_rainbow_desc", "Chuyển sắc quang phổ chuyển động liên tục");
+        vi.put("ring_style_comet", "Vệt sao chổi (Comet)");
+        vi.put("ring_style_comet_desc", "Vệt sáng xoay tròn với đuôi mờ dần về sau");
+        vi.put("ring_style_neon", "Cyber Neon");
+        vi.put("ring_style_neon_desc", "Tia sáng rực rỡ phong cách tím neon và xanh lơ");
+        vi.put("ring_style_pulse", "Nhịp thở (Breathing Pulse)");
+        vi.put("ring_style_pulse_desc", "Hiệu ứng nhấp nháy êm dịu nhịp nhàng theo thời gian");
+        vi.put("ring_sec_thickness", "ĐỘ DÀY ĐƯỜNG NÉT");
+        vi.put("ring_sec_thick", "ĐỘ DÀY VÒNG XOAY");
+        vi.put("ring_thick_normal", "Tiêu chuẩn (7.0 dp)");
+        vi.put("ring_thick_normal_desc", "7.0 dp — phong cách gốc nguyên bản của OriginOS");
+        vi.put("ring_thick_thin", "Thanh mảnh (4.5 dp)");
+        vi.put("ring_thick_thin_desc", "4.5 dp — đường viền mỏng thanh thoát, gọn gàng");
+        vi.put("ring_thick_thick", "Đậm nét (10.0 dp)");
+        vi.put("ring_thick_thick_desc", "10.0 dp — đường nét đậm đà, nổi bật mạnh mẽ");
+        vi.put("island_bg_title", "Hình nền đảo mở rộng");
+        vi.put("island_bg_subtitle", "Đặt ảnh tùy chỉnh làm hình nền thẻ điều khiển đảo động");
+        vi.put("island_bg_master", "Bật hình nền tùy chỉnh");
+        vi.put("island_bg_master_desc", "Hiển thị ảnh nền khi chạm mở rộng thẻ đảo");
+        vi.put("island_bg_sec_preview", "XEM TRƯỚC HÌNH ẢNH ĐÃ CHỌN");
+        vi.put("island_bg_empty", "Chưa chọn hình ảnh nền");
+        vi.put("island_bg_btn_pick", "Chọn ảnh từ Thư viện");
+        vi.put("island_bg_btn_delete", "Xóa hình nền");
+        vi.put("island_bg_btn_reset", "Đặt lại hình nền");
+        vi.put("island_bg_sec_alpha", "ĐỘ MỜ ĐỤC CỦA NỀN (OPACITY)");
+        vi.put("island_bg_alpha_label", "Độ mờ đục: %d%%");
+        vi.put("island_bg_alpha_desc", "Điều chỉnh độ trong suốt của ảnh nền (10% - 100%)");
+        vi.put("island_bg_toast_saved", "Đã lưu hình nền đảo!");
+        vi.put("island_bg_toast_deleted", "Đã xóa hình nền đảo!");
+        vi.put("island_bg_toast_reset", "Đã đặt lại hình nền đảo!");
+        vi.put("island_bg_toast_fail", "Không thể tải hình ảnh!");
+        vi.put("island_bg_no_image", "Chưa có hình ảnh nào được chọn");
+        vi.put("island_bg_mock_title", "Origin Track — Đang phát");
+        vi.put("island_bg_mock_artist", "Trình phát nhạc Vivo");
+        vi.put("dl_title", "Tiến trình tải xuống trên Đảo");
+        vi.put("dl_subtitle", "Hiển thị tiến trình tải từ trình duyệt và ứng dụng trên Đảo Động");
+        vi.put("dl_master", "Bật hiển thị tiến trình tải");
+        vi.put("dl_master_desc", "Tự động phát hiện thông báo tải tệp và tạo thẻ đảo SuperX");
+        vi.put("dl_allow_all", "Bắt mọi thông báo tải xuống");
+        vi.put("dl_allow_all_desc", "Hiển thị bất kỳ ứng dụng nào có thanh tiến trình tải tệp");
+        vi.put("dl_sec_params", "THÔNG SỐ TẢI XUỐNG");
+        vi.put("dl_enable_title", "Chỉ báo tải xuống trên đảo");
+        vi.put("dl_enable_desc", "Hiển thị vòng tiến trình tải tệp trong Dynamic Island");
+        vi.put("dl_all_title", "Theo dõi tất cả ứng dụng");
+        vi.put("dl_all_desc", "Hiển thị đảo cho mọi ứng dụng có báo cáo phần trăm tiến trình");
+        vi.put("dl_sec_visual", "GIAO DIỆN VÀ HOẠT ẢNH");
+        vi.put("dl_percent_outside", "Phần trăm nằm ngoài vòng tròn");
+        vi.put("dl_percent_outside_title", "Phần trăm trước vòng tròn");
+        vi.put("dl_percent_outside_desc", "Hiển thị con số % riêng biệt bên cạnh viên thuốc đảo");
+        vi.put("dl_exit_anim", "Hiệu ứng thu gọn khi hoàn tất");
+        vi.put("dl_exit_anim_title", "Hoạt ảnh thu gọn vào đảo");
+        vi.put("dl_exit_anim_desc", "Hoạt ảnh thu nhỏ mượt mà khi tệp tải về thành công 100%");
+        vi.put("dl_speed_pill_title", "Viên thuốc tốc độ cạnh đảo");
+        vi.put("dl_speed_pill_desc", "Hiển thị tốc độ tải xuống theo thời gian thực trong viên thuốc đồng hành cạnh đảo");
+        vi.put("dl_sec_packages", "ỨNG DỤNG ĐÃ CHỌN ĐỂ BẮT TẢI XUỐNG");
+        vi.put("dl_sec_apps", "TRÌNH DUYỆT & TRÌNH TẢI XUỐNG PHỔ BIẾN");
+        vi.put("dl_pkg_play", "Google Play Store (com.android.vending)");
+        vi.put("dl_pkg_chrome", "Google Chrome (com.android.chrome)");
+        vi.put("dl_pkg_dm", "Trình quản lý tải xuống (Download Manager)");
+        vi.put("dl_pkg_vivo", "Trình duyệt Vivo Browser");
+        vi.put("dl_sec_custom", "TÙY CHỈNH THÊM ỨNG DỤNG KHÁC");
+        vi.put("dl_custom_title", "TÊN GÓI ỨNG DỤNG TÙY CHỈNH");
+        vi.put("dl_custom_hint", "Nhập package name (ví dụ: org.telegram.messenger)...");
+        vi.put("dl_btn_add", "Thêm gói");
+        vi.put("dl_add_btn", "Thêm gói");
+        vi.put("dl_pkg_added", "Đã thêm gói %s");
+        vi.put("dl_custom_packages", "CÁC GÓI TẢI XUỐNG BỔ SUNG");
+        vi.put("music_sec_params", "THÔNG SỐ ÂM NHẠC");
+        vi.put("music_allow_all", "Cho phép mọi trình phát nhạc");
+        vi.put("music_allow_all_desc", "Tự động hiển thị bất kỳ ứng dụng nghe nhạc nào lên Dynamic Island");
+        vi.put("music_lockscreen", "Hiển thị trên màn hình khóa");
+        vi.put("music_lockscreen_desc", "Hiển thị viên thuốc phát nhạc trên màn hình khóa");
+        vi.put("music_sec_players", "TRÌNH PHÁT ĐA PHƯƠNG TIỆN PHỔ BIẾN");
+        vi.put("music_custom_packages", "CÁC GÓI ỨNG DỤNG NHẠC BỔ SUNG");
+        vi.put("music_aod_cover", "Bìa bài hát trên Always-On Display");
+        vi.put("music_aod_cover_desc", "Hiển thị ảnh bìa album bo tròn nhỏ gọn trên màn hình AOD");
+        vi.put("music_cover_flip", "Hiệu ứng lật 3D khi đổi bài hát (Flip)");
+        vi.put("music_cover_flip_desc", "Hoạt ảnh lật thẻ 3D của ảnh bìa khi nhấn chuyển bài trên đảo mở rộng (phong cách RealmeUI / ColorOS)");
+        vi.put("timers_title", "Hẹn giờ & Bấm giờ");
+        vi.put("timers_desc", "Hiển thị đồng hồ đếm ngược và bấm giờ trên đảo động");
+        vi.put("timers_sec_params", "HẸN GIỜ & ĐỒNG HỒ BẤM GIỜ");
+        vi.put("timers_enable", "Hiển thị bộ hẹn giờ");
+        vi.put("timers_enable_desc", "Hiển thị đếm ngược trực tiếp trong viên thuốc đảo");
+        vi.put("bt_title", "Tai nghe & Bluetooth");
+        vi.put("bt_desc", "Hiển thị thời lượng pin tai nghe và trạng thái kết nối");
+        vi.put("bt_sec_params", "BLUETOOTH & TAI NGHE");
+        vi.put("bt_enable", "Viên thuốc đảo khi kết nối");
+        vi.put("bt_enable_desc", "Hiển thị viên thuốc bật lên kèm phần trăm pin khi tai nghe kết nối");
+        vi.put("flash_title", "Đèn pin");
+        vi.put("flash_desc", "Hiển thị trạng thái đèn pin và nút tắt nhanh trên đảo");
+        vi.put("flash_sec_params", "ĐÈN PIN");
+        vi.put("flash_enable", "Chỉ báo đèn pin trên đảo");
+        vi.put("flash_enable_desc", "Hiển thị viên thuốc khi đèn pin bật, cho phép tắt nhanh trong 1 chạm");
+        vi.put("charge_title", "Đang sạc pin");
+        vi.put("charge_desc", "Viên thuốc hiển thị công suất sạc và phần trăm pin");
+        vi.put("charge_sec_params", "SẠC & PIN");
+        vi.put("charge_enable", "Chỉ báo FlashCharge");
+        vi.put("charge_enable_desc", "Hoạt ảnh phần trăm pin đẹp mắt & trạng thái sạc nhanh");
+        vi.put("calls_title", "Cuộc gọi thoại (VoIP)");
+        vi.put("calls_desc", "Hiển thị thời lượng cuộc gọi Telegram, WhatsApp trên đảo");
+        vi.put("calls_sec_params", "CUỘC GỌI & VOIP");
+        vi.put("calls_enable", "Chỉ báo cuộc gọi đang diễn ra");
+        vi.put("calls_enable_desc", "Viên thuốc đếm thời gian gọi cho Telegram, WhatsApp và trình quay số");
+        vi.put("taxi_title", "Dịch vụ gọi xe & Giao hàng");
+        vi.put("taxi_desc", "Hiển thị trạng thái chuyến đi Grab, Be và đơn giao hàng");
+        vi.put("taxi_sec_params", "GỌI XE & GIAO ĐỒ ĂN");
+        vi.put("taxi_enable", "Trạng thái chuyến đi & giao hàng");
+        vi.put("taxi_enable_desc", "Viên thuốc cập nhật đơn hàng theo thời gian thực cho Grab, Be, ShopeeFood");
+        vi.put("sms_title", "Mã xác thực SMS (OTP)");
+        vi.put("sms_desc", "Hiển thị mã OTP ngân hàng kèm nút sao chép nhanh 1 chạm");
+        vi.put("sms_sec_params", "MÃ XÁC THỰC SMS (OTP)");
+        vi.put("sms_enable", "Sao chép mã OTP 1 chạm");
+        vi.put("sms_enable_desc", "Hiển thị mã SMS trên đảo và sao chép vào khay nhớ tạm khi nhấn vào");
+        vi.put("power_title", "PowerMenu++");
+        vi.put("power_subtitle", "Vivo Power Controller • Nâng cấp menu nguồn");
+        vi.put("power_master_switch", "Bật mô-đun PowerMenu++");
+        vi.put("power_master_switch_desc", "Thêm thanh trượt thứ 4 vào menu nguồn OriginOS");
+        vi.put("power_master", "Đã bật");
+        vi.put("power_master_desc", "Hiển thị thanh trượt khởi động lại nhanh thứ 4 trong hộp thoại nguồn");
+        vi.put("power_sec_params", "THÔNG SỐ & GIAO DIỆN");
+        vi.put("power_sec_slider", "THANH TRƯỢT THỨ 4 TÙY CHỈNH");
+        vi.put("power_slider_switch", "Thanh trượt Khởi động lại nhanh (Soft Reboot)");
+        vi.put("power_slider_switch_desc", "Thêm thanh trượt thứ 4 vào góc phải để khởi động lại nhanh mà không tắt máy");
+        vi.put("power_spacing", "Khoảng cách nút đối xứng");
+        vi.put("power_spacing_desc", "Khoảng cách đều nhau giữa Soft Reboot, Tắt nguồn và Khởi động lại");
+        vi.put("power_slider_below_reboot", "Vị trí: dưới nút khởi động lại");
+        vi.put("power_slider_below_reboot_desc", "Đặt thanh trượt Soft Reboot bên dưới nút Khởi động lại thay vì ở trên nút Tắt nguồn");
+        vi.put("power_longpress", "Nhấn giữ nút 'Khởi động lại'");
+        vi.put("power_longpress_desc", "Kích hoạt Soft Reboot khi nhấn giữ nút Khởi động lại tiêu chuẩn");
+        vi.put("power_slider_text", "Nhãn thanh trượt");
+        vi.put("power_slider_label", "Nhãn chữ trên thanh trượt:");
+        vi.put("power_slider_text_hint", "soft reboot");
+        vi.put("power_slider_default_text", "soft reboot");
+        vi.put("power_saved_toast", "Đã lưu nhãn chữ");
+        vi.put("power_default_text", "soft reboot");
+        vi.put("music_blacklist_packages", "DANH SÁCH ĐEN TRÌNH PHÁT NHẠC");
+        vi.put("dl_blacklist_packages", "DANH SÁCH ĐEN TẢI XUỐNG");
+        vi.put("about_version_format", "Phiên bản %s");
+        vi.put("about_hero_subtitle", "Mở rộng khả năng của OriginOS 6.");
+        vi.put("power_sec_actions", "HÀNH ĐỘNG KHI NHẤN GIỮ NÚT NGUỒN");
+        vi.put("power_long_press", "Mở khóa giới hạn nút nguồn");
+        vi.put("power_long_press_desc", "Mở menu nguồn thay vì chỉ gọi trợ lý ảo Jovi");
+        vi.put("cm_title", "CenterMenu++");
+        vi.put("cm_subtitle", "Trung tâm điều khiển & Tinh chỉnh phần cứng");
+        vi.put("cm_master_switch", "Bật mô-đun CenterMenu++");
+        vi.put("cm_master_switch_desc", "Quản lý bảng điều khiển, làm mờ Liquid Glass và tần số quét 144 Hz");
+        vi.put("cm_qs_section", "CÀI ĐẶT NHANH (BẢNG ĐIỀU KHIỂN)");
+        vi.put("cm_tile_title", "Ô chuyển đổi nhanh 144 Hz");
+        vi.put("cm_tile_desc", "Thêm ô chuyển đổi vào trung tâm điều khiển. Cho phép bật/tắt 144 Hz trong 1 chạm qua Root mà không cần mở ứng dụng.");
+        vi.put("cm_tile_add_btn", "Thêm ô vào Trung tâm điều khiển");
+        vi.put("cm_tile_added", "Đã thêm ô vào Trung tâm điều khiển thành công!");
+        vi.put("cm_tile_exists", "Ô này đã có sẵn trong Trung tâm điều khiển");
+        vi.put("cm_hz_section", "CHẾ ĐỘ TẦN SỐ QUÉT MÀN HÌNH");
+        vi.put("cm_hz_144", "144 Hz (Cực kỳ mượt mà)");
+        vi.put("cm_hz_120", "120 Hz (Mượt mà cao)");
+        vi.put("cm_hz_60", "60 Hz (Tiết kiệm pin)");
+        vi.put("cm_hz_reset", "Tiêu chuẩn (Đặt lại nội suy)");
+        vi.put("cm_touch_section", "TẦN SỐ LẤY MẪU CẢM ỨNG (MEMC)");
+        vi.put("cm_touch_180", "180 Hz (Khuyên dùng cho 144 Hz)");
+        vi.put("cm_touch_300", "300 Hz (Phản hồi tối đa cho chơi game)");
+        vi.put("cm_boost_section", "TĂNG TỐC PHẢN HỒI CẢM ỨNG");
+        vi.put("cm_boost_ultra", "Phản hồi siêu nhạy (Thông số 1,7,7,7)");
+        vi.put("cm_boost_norm", "Phản hồi tiêu chuẩn (Thông số 0,3,3,3)");
+        vi.put("cm_actions_section", "THAO TÁC");
+        vi.put("cm_apply_btn", "Áp dụng cài đặt ngay");
+        vi.put("cm_reset_btn", "Khôi phục thông số xuất xưởng");
+        vi.put("cm_applied_toast", "Đã áp dụng cài đặt CenterMenu thành công!");
+        vi.put("cm_err_root", "Lỗi áp dụng: Yêu cầu quyền Root");
+        vi.put("cm_reset_toast", "Đã khôi phục cài đặt gốc");
+        vi.put("cm_sec_display", "MÀN HÌNH & CẢM ỨNG");
+        vi.put("cm_144hz_switch", "Ép buộc tần số quét 144 Hz (Cài đặt nhanh)");
+        vi.put("cm_144hz_switch_desc", "Thêm ô cài đặt nhanh Quick Settings để khóa tần số quét ở mức 144 Hz");
+        vi.put("cm_touch_switch", "Tần số lấy mẫu cảm ứng tối đa");
+        vi.put("cm_touch_switch_desc", "Kích hoạt chế độ cảm ứng siêu nhạy trong bảng điều khiển nhanh");
+        vi.put("cm_sec_status_clock", "ĐỒNG HỒ THANH TRẠNG THÁI");
+        vi.put("clock_seconds_title", "Hiển thị giây trên đồng hồ");
+        vi.put("clock_seconds_desc", "Hiển thị thời gian định dạng Giờ:Phút:Giây (HH:mm:ss) trên thanh trạng thái");
+        vi.put("cm_sec_liquid_glass", "HIỆU ỨNG KÍNH LỎNG (LIQUID GLASS) VÀ ĐỘ MỜ");
+        vi.put("cm_btn_liquid_glass", "Tùy chỉnh Kính lỏng & Độ mờ bảng thông báo");
+        vi.put("cm_lg_title", "Kính lỏng (Liquid Glass)");
+        vi.put("cm_lg_subtitle", "Tùy biến độ mờ và hiệu ứng thủy tinh trong suốt phong cách OriginOS");
+        vi.put("cm_lg_master", "Kích hoạt hiệu ứng Kính lỏng");
+        vi.put("cm_lg_master_desc", "Mở khóa bộ điều khiển độ mờ Liquid Glass toàn diện");
+        vi.put("cm_lg_enable_blur", "Bật làm mờ nền toàn hệ thống (Enable Blur)");
+        vi.put("cm_lg_enable_blur_desc", "Áp dụng làm mờ Gaussian cho toàn bộ các phần tử giao diện");
+        vi.put("cm_lg_enable_liquid", "Bật chất liệu Kính lỏng (Liquid Glass Material)");
+        vi.put("cm_lg_enable_liquid_desc", "Chuyển đổi vật liệu giao diện sang hiệu ứng kính bóng bẩy");
+        vi.put("cm_lg_enable_island_blur", "Làm mờ nền Dynamic Island");
+        vi.put("cm_lg_enable_island_blur_desc", "Kích hoạt làm mờ nền phía sau viên thuốc đảo");
+        vi.put("cm_lg_sec_sliders", "TỶ LỆ BÁN KÍNH LÀM MỜ VÀ ĐỘ TRONG SUỐT");
+        vi.put("cm_lg_radius_scale", "Bán kính làm mờ (Blur Radius Scale)");
+        vi.put("cm_lg_radius_scale_desc", "Hệ số tỷ lệ bán kính làm mờ cho toàn bộ giao diện (0% - 200%)");
+        vi.put("cm_lg_alpha_scale", "Độ đậm chất liệu (Alpha Scale)");
+        vi.put("cm_lg_alpha_scale_desc", "Hệ số tỷ lệ độ mờ đục cho các lớp phủ (0% - 200%)");
+        vi.put("cm_lg_sec_legacy", "ĐỘ MỜ ĐỘC LẬP BẢNG ĐIỀU KHIỂN & THÔNG BÁO");
+        vi.put("shade_blur_master", "Bật làm mờ độc lập bảng điều khiển");
+        vi.put("shade_blur_master_desc", "Điều chỉnh độ mờ thanh thông báo mà không làm ảnh hưởng các thành phần khác");
+        vi.put("shade_radius_label", "Bán kính làm mờ bảng thông báo");
+        vi.put("shade_radius_desc", "100% = Mặc định hệ thống, giá trị càng cao độ mờ càng đậm");
+        vi.put("cm_lg_sec_presets", "CẤU HÌNH CÀI SẴN NHANH");
+        vi.put("cm_lg_preset_ios", "Phong cách iOS Glass");
+        vi.put("cm_lg_preset_origin", "Phong cách OriginOS Pure");
+        vi.put("cm_lg_preset_clear", "Trong suốt hoàn toàn (Ultra Clear)");
+        vi.put("cm_lg_preset_heavy", "Làm mờ đậm đặc (Deep Frosted)");
+        vi.put("shade_title", "Làm mờ Trung tâm điều khiển");
+        vi.put("shade_subtitle", "Điều chỉnh bán kính làm mờ thuần túy, không lỗi hình ảnh kính lỏng");
+        vi.put("shade_sec_general", "THÔNG SỐ LÀM MỜ");
+        vi.put("shade_enable_title", "Bật làm mờ bảng thông báo / TTĐK");
+        vi.put("shade_enable_desc", "Áp dụng tỷ lệ bán kính cho nền bảng thông báo và Trung tâm điều khiển");
+        vi.put("shade_radius_title", "Bán kính làm mờ");
+        vi.put("shade_note", "Mô-đun độc lập: chỉ thay đổi bán kính làm mờ của bảng thông báo / Trung tâm điều khiển. Không kích hoạt tính năng kính lỏng thử nghiệm, nhờ đó màu sắc các ô đang bật và độ mờ không bị lỗi khi chuyển đổi chức năng.");
+        vi.put("shade_unstable_title", "⚠️ TRẠNG THÁI: KHÔNG ỔN ĐỊNH (UNSTABLE)");
+        vi.put("shade_unstable_desc", "Độ mờ có thể ảnh hưởng đến giao diện âm lượng và các bảng điều khiển hệ thống khác dùng chung bề mặt với bảng thông báo. Hãy tự chịu rủi ro khi sử dụng.");
+        vi.put("clock_title", "Đồng hồ hiển thị giây");
+        vi.put("clock_subtitle", "Hiển thị giây trên đồng hồ thanh trạng thái");
+        vi.put("clock_sec_general", "CÀI ĐẶT");
+        vi.put("clock_note", "Đồng hồ trên thanh trạng thái sẽ bắt đầu làm mới mỗi giây. Định dạng 12/24 giờ tuân theo cài đặt hệ thống của bạn.");
+        vi.put("banner_title", "AboutBanner++");
+        vi.put("banner_subtitle", "Tùy biến trang Giới thiệu điện thoại trong Cài đặt");
+        vi.put("banner_master_switch", "Bật mô-đun AboutBanner++");
+        vi.put("banner_master_switch_desc", "Thay thế banner mặc định và thông số phần cứng trong Cài đặt");
+        vi.put("banner_sec_image", "BANNER TÙY CHỈNH (WEBP / PNG / JPG)");
+        vi.put("banner_sec_banner", "BANNER «GIỚI THIỆU ĐIỆN THOẠI»");
+        vi.put("banner_label_zoom", "Thu phóng (Zoom)");
+        vi.put("banner_label_x", "Dịch chuyển ngang (Trục X)");
+        vi.put("banner_label_y", "Dịch chuyển dọc (Trục Y)");
+        vi.put("banner_empty", "Chưa chọn banner");
+        vi.put("banner_btn_pick", "Chọn ảnh từ Thư viện");
+        vi.put("banner_btn_delete", "Xóa banner đã chọn");
+        vi.put("banner_sec_specs", "THAY ĐỔI THÔNG SỐ VÀ TÊN THIẾT BỊ");
+        vi.put("banner_btn_edit_specs", "Chỉnh sửa tên và thông số thiết bị");
+        vi.put("banner_toast_saved", "Đã lưu banner mới thành công!");
+        vi.put("banner_toast_deleted", "Đã xóa banner tùy chỉnh!");
+        vi.put("banner_toast_fail", "Không thể tải hình ảnh banner!");
+        vi.put("banner_dialog_title", "Thông số thiết bị");
+        vi.put("banner_field_device_name", "Tên thiết bị (Model)");
+        vi.put("banner_field_processor", "Vi xử lý (CPU)");
+        vi.put("banner_field_battery", "Dung lượng pin (mAh)");
+        vi.put("banner_field_storage", "Bộ nhớ trong (ROM)");
+        vi.put("banner_field_ram", "Bộ nhớ RAM");
+        vi.put("banner_field_camera", "Thông số Camera");
+        vi.put("banner_btn_save", "Lưu thông số");
+        vi.put("banner_btn_cancel", "Hủy");
+        vi.put("banner_toast_specs_saved", "Đã lưu thông số thiết bị!");
+        vi.put("banner_sec_replace_rules", "QUY TẮC THAY THẾ CHUỖI VĂN BẢN TRỰC TIẾP");
+        vi.put("banner_rule_device_model", "Tên model máy (ro.product.model)");
+        vi.put("banner_rule_market_name", "Tên thương mại (ro.vivo.market.name)");
+        vi.put("banner_hint_orig_device", "Giá trị cần thay (ví dụ: %s)");
+        vi.put("banner_hint_new_device", "Giá trị mới (ví dụ: Vivo X100 Ultra)");
+        vi.put("banner_btn_apply_rules", "Áp dụng quy tắc thay thế");
+        vi.put("banner_toast_rules_saved", "Đã lưu quy tắc thay thế chuỗi!");
+        vi.put("banner_label_device", "Tên thiết bị (Model)");
+        vi.put("banner_label_cpu", "Vi xử lý (SoC)");
+        vi.put("banner_hint_orig_cpu", "Giá trị cần thay (ví dụ: Snapdragon 8s Gen 3)");
+        vi.put("banner_hint_new_cpu", "Tên bộ vi xử lý mới");
+        vi.put("banner_label_ram", "Bộ nhớ RAM");
+        vi.put("banner_hint_orig_ram", "Giá trị cần thay (ví dụ: 12 GB)");
+        vi.put("banner_hint_new_ram", "Dung lượng RAM mới (ví dụ: 16 GB + 16 GB)");
+        vi.put("banner_label_storage", "Bộ nhớ lưu trữ (ROM)");
+        vi.put("banner_hint_new_storage", "Dung lượng lưu trữ mới (ví dụ: 512 GB / 1 TB)");
+        vi.put("banner_label_battery", "Dung lượng pin");
+        vi.put("banner_hint_new_battery", "Dung lượng pin mới (ví dụ: 6500 mAh)");
+        vi.put("banner_label_chip", "Chip đồ họa / NPU");
+        vi.put("banner_hint_new_chip", "Tên chip mới (ví dụ: Chip đồ họa Turbo V3)");
+        vi.put("banner_sec_actions", "THAO TÁC");
+        vi.put("banner_btn_reset", "Đặt lại banner & thông số giả lập");
+        vi.put("banner_toast_reset", "Đã khôi phục cài đặt mặc định");
+        vi.put("actions_title", "Thao tác Root");
+        vi.put("actions_subtitle", "Khởi động lại các tiến trình hệ thống và phím tắt Root");
+        vi.put("actions_sec_restart", "KHỞI ĐỘNG LẠI TIẾN TRÌNH NHANH");
+        vi.put("actions_btn_restart_sysui", "Khởi động lại SystemUI");
+        vi.put("actions_btn_restart_sysui_desc", "Khởi động lại giao diện thanh trạng thái, bảng thông báo và đảo động");
+        vi.put("actions_btn_soft_reboot", "Khởi động lại nhanh (Soft Reboot)");
+        vi.put("actions_btn_soft_reboot_desc", "Khởi động lại toàn bộ khung Android Framework mà không qua Bootloader");
+        vi.put("actions_btn_reboot", "Khởi động lại thiết bị (Reboot)");
+        vi.put("actions_btn_reboot_desc", "Khởi động lại toàn bộ điện thoại");
+        vi.put("actions_btn_recovery", "Khởi động vào Recovery");
+        vi.put("actions_btn_recovery_desc", "Vào chế độ khôi phục hệ thống (TWRP / Vivo Recovery)");
+        vi.put("actions_btn_bootloader", "Khởi động vào Fastboot / Bootloader");
+        vi.put("actions_btn_bootloader_desc", "Vào chế độ nạp phân vùng qua Fastboot");
+        vi.put("actions_sec_utils", "CÔNG CỤ TIỆN ÍCH HỆ THỐNG");
+        vi.put("actions_btn_clear_cache", "Xóa bộ nhớ đệm ứng dụng (Clear Cache)");
+        vi.put("actions_btn_clear_cache_desc", "Dọn dẹp các tệp tạm thời trong phân vùng /data/dalvik-cache");
+        vi.put("actions_toast_executing", "Đang thực thi lệnh: %s...");
+        vi.put("actions_toast_root_fail", "Không thể lấy quyền Root (su)!");
+        vi.put("actions_toast_success", "Lệnh đã thực thi thành công!");
+        vi.put("actions_sec_reboot", "KHỞI ĐỘNG LẠI NHANH (SOFT REBOOT)");
+        vi.put("actions_reboot_desc", "Khởi động lại Zygote và không gian người dùng trong 5-7 giây. Giữ nguyên quyền Root tạm thời (Temp Root) và cập nhật ngay lập tức các mô-đun LSPosed.");
+        vi.put("actions_reboot_btn", "Thực hiện Soft Reboot");
+        vi.put("actions_reboot_confirm_title", "Khởi động lại nhanh");
+        vi.put("actions_reboot_confirm_msg", "Thực hiện Soft Reboot? Android Runtime và Zygote sẽ khởi động lại trong vài giây.");
+        vi.put("actions_sec_systemui", "GIAO DIỆN HỆ THỐNG (SYSTEMUI)");
+        vi.put("actions_systemui_desc", "Khởi động lại tiến trình com.android.systemui. Áp dụng các thay đổi trong bảng điều khiển, thanh trạng thái và menu nguồn mà không cần khởi động lại toàn bộ hệ thống.");
+        vi.put("actions_systemui_btn", "Khởi động lại SystemUI");
+        vi.put("actions_systemui_toast", "Đã khởi động lại SystemUI");
+        vi.put("actions_sec_music", "DỊCH VỤ ÂM NHẠC");
+        vi.put("actions_music_desc", "Khởi động lại tiến trình com.vivo.musicwidgetmix để làm mới ngay các tiện ích âm nhạc trên đảo.");
+        vi.put("actions_music_btn", "Khởi động lại dịch vụ âm nhạc");
+        vi.put("actions_music_toast", "Đã khởi động lại dịch vụ âm nhạc");
+        vi.put("font_title", "Phông chữ hệ thống");
+        vi.put("font_subtitle", "Thay thế phông chữ toàn hệ thống bằng tệp TTF / OTF");
+        vi.put("font_master_switch", "Bật phông chữ tùy chỉnh");
+        vi.put("font_master_switch_desc", "Ghi đè phông chữ Vivo Sans / Roboto toàn hệ thống bằng tệp phông chữ của bạn");
+        vi.put("font_sec_file", "TỆP PHÔNG CHỮ ĐÃ CHỌN");
+        vi.put("font_empty", "Chưa chọn phông chữ nào");
+        vi.put("font_btn_pick", "Chọn tệp phông chữ (.ttf / .otf)");
+        vi.put("font_btn_delete", "Xóa phông tùy chỉnh & Khôi phục mặc định");
+        vi.put("font_sec_preview", "XEM TRƯỚC PHÔNG CHỮ");
+        vi.put("font_preview_text", "The quick brown fox jumps over the lazy dog\n0123456789 • Tiếng Việt có dấu: Cần cù bù thông minh\nSông sâu tĩnh lặng, lúa chín cúi đầu.");
+        vi.put("font_toast_saved", "Đã áp dụng phông chữ mới! Khởi động lại SystemUI để có hiệu lực.");
+        vi.put("font_toast_deleted", "Đã khôi phục phông chữ hệ thống mặc định!");
+        vi.put("font_toast_fail", "Không thể tải tệp phông chữ!");
+        vi.put("font_toast_pick_err", "Lỗi khi chọn tệp phông chữ!");
+        vi.put("font_sec_history", "LỊCH SỬ PHÔNG CHỮ ĐÃ DÙNG");
+        vi.put("font_history_empty", "Các phông chữ bạn từng áp dụng sẽ hiển thị tại đây để chuyển đổi nhanh.");
+        vi.put("font_history_applied", "Đã kích hoạt phông: %s");
+        vi.put("font_history_delete_confirm", "Xóa phông chữ \"%s\" khỏi lịch sử?");
+        vi.put("font_history_delete_btn", "Xóa");
+        vi.put("font_history_delete_cancel", "Hủy");
+        vi.put("font_warning_unstable", "LƯU Ý QUAN TRỌNG: Tính năng thay đổi phông chữ can thiệp sâu vào hiển thị văn bản hệ thống. Nếu chọn tệp phông chữ lỗi hoặc thiếu ký tự tiếng Việt, một số ứng dụng có thể gặp hiện tượng ô vuông (tofu). Bạn luôn có thể khôi phục lại bất kỳ lúc nào.");
+        vi.put("font_unstable_title", "⚠️ TRẠNG THÁI: KHÔNG ỔN ĐỊNH (UNSTABLE)");
+        vi.put("font_unstable_desc", "Tính năng thử nghiệm. Trên OriginOS 6, phông chữ hiện tại chỉ áp dụng cho một số ứng dụng (thường chỉ có Cài đặt). Các ứng dụng tích hợp sẵn phông chữ riêng (Telegram, trò chơi, trình duyệt) không bị thay đổi bằng phương pháp này.");
+        vi.put("font_sec_general", "CÀI ĐẶT CHUNG");
+        vi.put("font_enable_title", "Bật phông chữ hệ thống tùy chỉnh");
+        vi.put("font_enable_desc", "Áp dụng phông chữ đã chọn cho tất cả ứng dụng và SystemUI");
+        vi.put("font_current_label", "PHÔNG CHỮ HIỆN TẠI");
+        vi.put("font_none_selected", "Phông chữ hệ thống mặc định");
+        vi.put("font_preview_sample_ru", "Съешь же ещё этих мягких французских булок, да выпей чаю. 1234567890");
+        vi.put("font_preview_sample_en", "The quick brown fox jumps over the lazy dog. 1234567890 • Cần cù bù thông minh");
+        vi.put("font_preview_regular", "Thường (Regular 400)");
+        vi.put("font_preview_medium", "Trung bình (Medium 500)");
+        vi.put("font_preview_bold", "Đậm (Bold 700)");
+        vi.put("font_apply_btn", "Áp dụng");
+        vi.put("font_delete_btn", "Xóa");
+        vi.put("font_sec_apply", "ÁP DỤNG & KHỞI ĐỘNG LẠI");
+        vi.put("font_restart_desc", "Để áp dụng đầy đủ phông chữ cho tất cả các chương trình đang chạy, bạn nên khởi động lại SystemUI hoặc làm mới nhanh giao diện.");
+        vi.put("font_restart_systemui", "Khởi động lại SystemUI");
+        vi.put("font_success_applied", "Đã cài đặt và xuất phông chữ thành công!");
+        vi.put("font_invalid_file", "Không thể tải tệp phông chữ. Vui lòng kiểm tra định dạng .ttf hoặc .otf hợp lệ.");
+        vi.put("settings_title", "Cài đặt");
+        vi.put("settings_subtitle", "Tùy chỉnh ứng dụng & Quản lý sao lưu");
+        vi.put("settings_theme_section", "GIAO DIỆN ỨNG DỤNG");
+        vi.put("theme_dark", "Giao diện tối (Dark Mode)");
+        vi.put("theme_light", "Giao diện sáng (Light Mode)");
+        vi.put("theme_system", "Theo cài đặt hệ thống");
+        vi.put("settings_lang_section", "NGÔN NGỮ HIỂN THỊ");
+        vi.put("lang_ru", "Tiếng Nga (Русский)");
+        vi.put("lang_en", "Tiếng Anh (English)");
+        vi.put("lang_vi", "Tiếng Việt");
+        vi.put("settings_system_section", "TRẠNG THÁI HỆ THỐNG");
+        vi.put("settings_core_title", "Mô-đun LSPosed Core");
+        vi.put("settings_about_title", "Giới thiệu về NeOrigin");
+        vi.put("settings_backup_section", "SAO LƯU VÀ PHỤC HỒI CẤU HÌNH");
+        vi.put("backup_export_title", "Sao lưu cấu hình ra tệp (Export)");
+        vi.put("backup_export_desc", "Lưu toàn bộ cài đặt, tinh chỉnh và quy tắc vào tệp .json");
+        vi.put("backup_import_title", "Phục hồi cấu hình từ tệp (Import)");
+        vi.put("backup_import_desc", "Khôi phục toàn bộ cài đặt từ tệp sao lưu .json đã lưu");
+        vi.put("backup_export_success", "Đã xuất cấu hình sao lưu thành công!");
+        vi.put("backup_export_fail", "Không thể xuất cấu hình sao lưu: ");
+        vi.put("backup_import_success", "Đã nhập cấu hình thành công! Đang làm mới cài đặt...");
+        vi.put("backup_import_fail", "Không thể nhập cấu hình sao lưu: ");
+        vi.put("backup_export_ok", "Đã xuất cài đặt thành công");
+        vi.put("backup_import_ok", "Đã nhập cài đặt thành công");
+        vi.put("backup_no_picker", "Không tìm thấy ứng dụng quản lý tệp trên thiết bị");
+        vi.put("about_title", "Giới thiệu");
+        vi.put("about_subtitle", "Bộ tinh chỉnh toàn diện cho Vivo OriginOS 4/5/6");
+        vi.put("about_sec_info", "THÔNG TIN PHẦN MỀM");
+        vi.put("about_version_label", "Phiên bản ứng dụng");
+        vi.put("about_core_label", "Trạng thái mô-đun Core");
+        vi.put("about_author_label", "Tác giả phát triển");
+        vi.put("about_tg_label", "Kênh Telegram chính thức");
+        vi.put("about_core_active_val", "Đang hoạt động (v%s)");
+        vi.put("about_core_inactive_val", "Chưa kích hoạt");
+        vi.put("about_sec_links", "LIÊN HỆ & CỘNG ĐỒNG");
+        vi.put("about_btn_tg_channel", "Mở kênh Telegram @NeFaniZzz");
+        vi.put("about_sec_thanks", "LỜI CẢM ƠN");
+        vi.put("about_thanks_text", "Cảm ơn cộng đồng người dùng Vivo OriginOS và đội ngũ phát triển LSPosed Framework vì những công cụ tuyệt vời.");
+        vi.put("about_motto", "Mở rộng giới hạn trải nghiệm OriginOS 6.");
+        vi.put("about_github", "GitHub");
+        vi.put("about_telegram", "Telegram");
+        vi.put("about_core_status", "Trạng thái trong LSPosed");
+        vi.put("tile_144hz_label", "Tần số quét 144 Hz");
+        vi.put("tile_on_toast", "Đã kích hoạt 144 Hz");
+        vi.put("tile_off_toast", "Đã tắt 144 Hz");
+        vi.put("tile_err_toast", "Không thể áp dụng 144 Hz: Hãy kiểm tra quyền Root");
+        vi.put("tile_sub_on", "Đang bật");
+        vi.put("tile_sub_off", "Đang tắt");
+        vi.put("customization_title", "Tùy biến giao diện");
+        vi.put("customization_desc", "Áp dụng tệp chủ đề Vivo .itz và hình nền ứng dụng Cài đặt");
+        vi.put("customization_subtitle", "Chủ đề, hình nền ứng dụng tùy chỉnh và phong cách OriginOS");
+        vi.put("customization_tab_themes", "Chủ đề (NeThemes)");
+        vi.put("customization_tab_app_bg", "Hình nền ứng dụng");
+        vi.put("customization_unstable_title", "⚠️ TRẠNG THÁI: BETA");
+        vi.put("customization_unstable_desc", "Mô-đun tùy biến đang trong giai đoạn phát triển và thử nghiệm beta.");
+        vi.put("themes_title", "Bộ quản lý Chủ đề (.itz)");
+        vi.put("themes_desc", "Áp dụng gói giao diện Vivo ITZ, hình nền màn hình khóa và phông chữ tùy chỉnh");
+        vi.put("themes_subtitle", "Quản lý chủ đề OriginOS và nhập từ tệp .itz");
+        vi.put("themes_sec_file", "CHỌN GÓI GIAO DIỆN .ITZ");
+        vi.put("themes_sec_import", "NHẬP & ÁP DỤNG CHỦ ĐỀ");
+        vi.put("themes_empty", "Chưa chọn gói giao diện nào (.itz)");
+        vi.put("themes_selected_file", "Tệp đã chọn");
+        vi.put("themes_none_selected", "Chưa chọn tệp. Hãy nhấn nút bên trên.");
+        vi.put("themes_btn_pick", "Chọn tệp giao diện (.itz)");
+        vi.put("themes_btn_restart_ui", "Khởi động lại SystemUI");
+        vi.put("themes_restart_launcher", "Khởi động lại Trình khởi chạy (Launcher)");
+        vi.put("themes_btn_refresh_theme", "Làm mới chủ đề ngay lập tức");
+        vi.put("themes_author", "Tác giả: %s");
+        vi.put("themes_version", "Phiên bản chủ đề: %s");
+        vi.put("themes_components", "Thành phần bao gồm: ");
+        vi.put("themes_comp_wallpaper", "Hình nền");
+        vi.put("themes_comp_icons", "Biểu tượng ứng dụng");
+        vi.put("themes_comp_lockscreen", "Màn hình khóa");
+        vi.put("themes_comp_font", "Phông chữ");
+        vi.put("themes_comp_settings", "Giao diện Cài đặt");
+        vi.put("themes_comp_system", "Thành phần hệ thống");
+        vi.put("themes_comp_system_ui", "Giao diện hệ thống & Cài đặt (System UI & Settings)");
+        vi.put("themes_sec_components", "CHỌN THÀNH PHẦN ÁP DỤNG");
+        vi.put("themes_opt_wallpaper", "Áp dụng Hình nền (Wallpaper)");
+        vi.put("themes_opt_icons", "Áp dụng Biểu tượng ứng dụng (Icons)");
+        vi.put("themes_opt_lockscreen", "Áp dụng Màn hình khóa (Lockscreen)");
+        vi.put("themes_opt_fonts", "Áp dụng Phông chữ (Fonts)");
+        vi.put("themes_opt_system", "Áp dụng Màu sắc & Giao diện Cài đặt");
+        vi.put("themes_btn_apply", "Áp dụng các thành phần đã chọn");
+        vi.put("themes_btn_reset_all", "Khôi phục chủ đề mặc định của hệ thống");
+        vi.put("themes_btn_reset_font", "Khôi phục phông chữ mặc định của hệ thống");
+        vi.put("themes_reset_confirm", "Khôi phục toàn bộ giao diện về mặc định hệ thống?");
+        vi.put("themes_reset_success", "Đã khôi phục chủ đề mặc định thành công!");
+        vi.put("themes_reset_font_success", "Đã khôi phục phông chữ mặc định thành công!");
+        vi.put("themes_reset_fail", "Không thể khôi phục chủ đề: ");
+        vi.put("themes_note", "NeCustomization giải nén trực tiếp các thành phần vào phân vùng hệ thống Vivo (/data/bbkcore/theme, /data/bbkcore/unlock, /data/fonts), phân quyền 777 và kích hoạt làm mới giao diện tức thì.");
+        vi.put("themes_history_title", "LỊCH SỬ CHỦ ĐỀ ĐÃ DÙNG");
+        vi.put("themes_history_empty", "Các chủ đề bạn từng cài đặt sẽ hiển thị tại đây để áp dụng lại nhanh.");
+        vi.put("themes_history_delete_confirm", "Xóa chủ đề \"%s\" khỏi lịch sử?");
+        vi.put("themes_history_delete_btn", "Xóa");
+        vi.put("themes_dialog_title", "Áp dụng chủ đề");
+        vi.put("themes_dialog_btn_apply", "Áp dụng");
+        vi.put("themes_dialog_btn_cancel", "Hủy");
+        vi.put("themes_applying", "Đang áp dụng...");
+        vi.put("themes_apply_success", "Đã áp dụng chủ đề thành công!");
+        vi.put("themes_apply_fail", "Không thể áp dụng chủ đề: ");
+        vi.put("themes_no_components_selected", "Vui lòng chọn ít nhất một thành phần chủ đề");
+        vi.put("themes_root_required", "Cần có quyền Root để áp dụng chủ đề!");
+        vi.put("themes_sec_actions", "THAO TÁC & TẢI LẠI");
+        vi.put("app_bg_title", "Hình nền ứng dụng tùy chỉnh");
+        vi.put("app_bg_desc", "Đặt bất kỳ bức ảnh chân dung nào làm hình nền ứng dụng Cài đặt và hệ thống");
+        vi.put("app_bg_sec_preview", "XEM TRƯỚC VÀ CẮT ẢNH DỌC (PORTRAIT)");
+        vi.put("app_bg_btn_pick", "Chọn ảnh từ Thư viện");
+        vi.put("app_bg_btn_rotate", "Xoay ảnh");
+        vi.put("app_bg_label_zoom", "Thu phóng (Zoom)");
+        vi.put("app_bg_label_x", "Dịch chuyển ngang (Trục X)");
+        vi.put("app_bg_label_y", "Dịch chuyển dọc (Trục Y)");
+        vi.put("app_bg_sec_targets", "ỨNG DỤNG MỤC TIÊU ÁP DỤNG");
+        vi.put("app_bg_target_settings", "Cài đặt hệ thống (com.android.settings)");
+        vi.put("app_bg_target_contacts", "Điện thoại, Danh bạ & Bàn quay số");
+        vi.put("app_bg_target_mms", "Tin nhắn (SMS/MMS)");
+        vi.put("app_bg_target_system", "Cửa sổ hệ thống toàn cục");
+        vi.put("app_bg_btn_apply", "Áp dụng hình nền ứng dụng");
+        vi.put("app_bg_btn_reset", "Xóa hình nền & Khôi phục mặc định");
+        vi.put("app_bg_applying", "Đang áp dụng hình nền...");
+        vi.put("app_bg_toast_applied", "Đã áp dụng hình nền ứng dụng thành công!");
+        vi.put("app_bg_toast_reset", "Đã khôi phục hình nền mặc định!");
+        vi.put("app_bg_no_image", "Vui lòng chọn một hình ảnh trước!");
+
+        sTranslations.put(LANG_VI, vi);
+    }
+}

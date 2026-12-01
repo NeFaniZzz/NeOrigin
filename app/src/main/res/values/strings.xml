@@ -1,0 +1,51 @@
+<resources>
+    <string name="app_name">NeOrigin</string>
+    <string name="app_subtitle">OriginOS 6 Suite</string>
+    <string name="nav_home">Главная</string>
+    <string name="nav_modules">Модули</string>
+    <string name="nav_settings">Настройки</string>
+    <string name="nav_island">Dynamic Island</string>
+    <string name="nav_power">PowerMenu++</string>
+    <string name="nav_center">CenterMenu++</string>
+    <string name="nav_banner">О телефоне</string>
+    <string name="nav_actions">Root Actions</string>
+    <string name="nav_about">О программе</string>
+    <string name="nav_google">Google Search</string>
+    <string name="nav_font">Шрифт системы</string>
+    <string name="author_label">Автор: TG - NeFaniZzz</string>
+
+    <string name="core_not_installed">Не активен</string>
+    <string name="status_offline_title">Модуль не активен</string>
+    <string name="status_offline_sub">Требуется активация в LSPosed</string>
+    <string name="status_offline_desc">Модуль не активен в LSPosed. Включите NeOrigin в менеджере LSPosed и перезапустите SystemUI.</string>
+    <string name="status_step1">Откройте менеджер LSPosed</string>
+    <string name="status_step2">Включите модуль NeOrigin (отметьте System UI)</string>
+    <string name="status_step3">Перезапустите SystemUI</string>
+    <string name="link_about">О программе  ›</string>
+    <string name="status_online_title">NeOrigin</string>
+    <string name="status_online_sub">Модуль активен</string>
+
+    <string name="section_available_modules">ДОСТУПНЫЕ МОДУЛИ</string>
+    <string name="section_active_tweaks">АКТИВНЫЕ ТВЕРКИ</string>
+    <string name="section_modules">МОДУЛИ</string>
+
+    <string name="mod_island_title">Dynamic Island</string>
+    <string name="mod_island_desc">Добавляет сторонние плееры в остров</string>
+    <string name="mod_power_title">PowerMenu++</string>
+    <string name="mod_power_desc">Настраивает меню питания и слайдер</string>
+    <string name="mod_power_active">4-й слайдер активен</string>
+    <string name="mod_center_title">CenterMenu++</string>
+    <string name="mod_center_desc">Шторка, переключение 144 Гц и сенсор</string>
+    <string name="mod_banner_title">О телефоне</string>
+    <string name="mod_banner_desc">Кастомный баннер и характеристики</string>
+    <string name="mod_actions_title">Root Actions</string>
+    <string name="mod_actions_desc">Быстрые действия и перезапуски</string>
+    <string name="mod_google_title">Google Search</string>
+    <string name="mod_google_desc">Circle to Search и вызов Gemini / Assistant</string>
+    <string name="mod_font_title">Шрифт системы</string>
+    <string name="mod_font_desc">Замена шрифта во всей системе · НЕСТАБИЛЬНО</string>
+
+    <!-- Tiles -->
+    <string name="tile_144hz_label">Частота 144 Гц</string>
+    <string name="tile_cts_label">Circle to Search</string>
+</resources>

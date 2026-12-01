@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<vivo_theme_values>
+    <color name="originui_vclickdrawable_card_click_background_global_theme">#00ffffff</color> <!-- OriginOS 卡片点击背景颜色（全局主题），默认透明 -->
+    <bool name="config_window_statusbar_bg_light">true</bool> <!-- 状态栏背景是否为浅色，注：深色模式不生效，VIVO官方限制 -->
+</vivo_theme_values>

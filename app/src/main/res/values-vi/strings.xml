@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NeOrigin</string>
+    <string name="app_subtitle">Bộ công cụ OriginOS 6</string>
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_modules">Mô-đun</string>
+    <string name="nav_settings">Cài đặt</string>
+    <string name="nav_about">Giới thiệu</string>
+    <string name="nav_island">Dynamic Island</string>
+    <string name="nav_power">PowerMenu++</string>
+    <string name="nav_center">CenterMenu++</string>
+    <string name="nav_banner">AboutBanner++</string>
+    <string name="nav_actions">Thao tác Root</string>
+    <string name="nav_google">Google Search</string>
+    <string name="nav_font">Phông chữ hệ thống</string>
+    <string name="author_label">Tác giả: TG - NeFaniZzz</string>
+
+    <string name="core_not_installed">Chưa kích hoạt</string>
+    <string name="status_offline_title">Mô-đun chưa kích hoạt</string>
+    <string name="status_offline_sub">Yêu cầu kích hoạt trong LSPosed</string>
+    <string name="status_offline_desc">Mô-đun chưa được kích hoạt trong LSPosed. Bật NeOrigin trong trình quản lý LSPosed và khởi động lại SystemUI.</string>
+    <string name="status_step1">Mở Trình quản lý LSPosed</string>
+    <string name="status_step2">Bật mô-đun NeOrigin (chọn System UI)</string>
+    <string name="status_step3">Khởi động lại SystemUI</string>
+    <string name="link_about">Giới thiệu  ›</string>
+    <string name="status_online_title">NeOrigin</string>
+    <string name="status_online_sub">Mô-đun đang hoạt động</string>
+
+    <string name="section_available_modules">MÔ-ĐUN KHẢ DỤNG</string>
+    <string name="section_active_tweaks">TINH CHỈNH ĐANG HOẠT ĐỘNG</string>
+    <string name="section_modules">MÔ-ĐUN</string>
+
+    <string name="mod_island_title">Dynamic Island</string>
+    <string name="mod_island_desc">Thêm trình phát nhạc bên thứ 3 và sự kiện vào đảo động</string>
+    <string name="mod_power_title">PowerMenu++</string>
+    <string name="mod_power_desc">Tùy chỉnh menu nguồn và thanh trượt thứ 4</string>
+    <string name="mod_power_active">Thanh trượt thứ 4 đang bật</string>
+    <string name="mod_center_title">CenterMenu++</string>
+    <string name="mod_center_desc">Bảng điều khiển, chuyển đổi 144 Hz và tùy chỉnh cảm ứng</string>
+    <string name="mod_banner_title">AboutBanner++</string>
+    <string name="mod_banner_desc">Banner tùy chỉnh và thông số trong mục «Giới thiệu điện thoại»</string>
+    <string name="mod_actions_title">Thao tác Root</string>
+    <string name="mod_actions_desc">Thao tác nhanh và khởi động lại các tiến trình</string>
+    <string name="mod_google_title">Google Search</string>
+    <string name="mod_google_desc">Circle to Search và kích hoạt Gemini / Assistant</string>
+    <string name="mod_font_title">Phông chữ hệ thống</string>
+    <string name="mod_font_desc">Thay thế phông chữ toàn hệ thống bằng TTF/OTF · KHÔNG ỔN ĐỊNH</string>
+
+    <!-- Tiles -->
+    <string name="tile_144hz_label">Tần số quét 144 Hz</string>
+    <string name="tile_cts_label">Circle to Search</string>
+</resources>

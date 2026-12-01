@@ -1,0 +1,24 @@
+# Gradle & Android build artifacts
+.gradle/
+build/
+*/build/
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Local configuration
+local.properties
+opencode.jsonc
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# Logs
+*.log
